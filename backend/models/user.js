@@ -5,6 +5,7 @@ class User extends JsonModel {
     super("users", {
       active: false,
       pages: [],
+      profileImage: null,
       ...values,
     });
   }

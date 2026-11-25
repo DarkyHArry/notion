@@ -58,10 +58,6 @@ const HomePage = () => {
               {error} Confira se o backend local está em execução.
             </p>
           )}
-          <div className={styles.localNote}>
-            <span className={styles.localIcon} aria-hidden="true">⌂</span>
-            <span>Seus dados ficam no backend local em formato JSON.</span>
-          </div>
         </div>
 
         <div className={styles.previewStage} aria-label="Prévia de uma página" role="img">

@@ -2,14 +2,22 @@
 
 .shell { width: min(100%, 980px); min-height: 66vh; margin: 44px auto 72px; display: grid; grid-template-columns: 0.9fr 1.1fr; overflow: hidden; border: 1px solid rgba(78, 72, 61, 0.11); border-radius: 15px; background: #fffefa; box-shadow: 0 16px 55px rgba(56, 47, 35, 0.07); }
 .aside { padding: clamp(30px, 5vw, 60px); display: flex; flex-direction: column; justify-content: space-between; background: #f0ece4; }
-.asideMark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: $primary; color: #fff; font-family: $display; font-size: 1.8rem; }
+.asideMark { width: 44px; height: 44px; display: block; object-fit: contain; }
 .asideQuote { max-width: 360px; margin: 50px 0 10px; color: #4a463f; font-family: $display; font-size: clamp(1.8rem, 3.3vw, 2.65rem); line-height: 1.16; letter-spacing: -0.035em; }
-.asideNote { color: #898276; font-size: 0.75rem; }
 .formPanel { padding: clamp(30px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; }
 .eyebrow { margin-bottom: 10px; color: $accent; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
 .heading { margin: 0 0 10px; font-family: $display; font-size: clamp(2.3rem, 4vw, 3.25rem); font-weight: 480; letter-spacing: -0.05em; }
 .intro { margin-bottom: 27px; color: $muted; font-size: 0.91rem; }
 .form { width: 100%; max-width: none; }
+.fieldHint { margin: -6px 0 8px; color: #898276; font-size: 0.77rem; line-height: 1.5; }
+.profileEditor { display: flex; align-items: center; gap: 17px; margin: 0 0 22px; }
+.avatarPreview { width: 72px; height: 72px; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(78, 72, 61, 0.14); border-radius: 50%; background: #efebe4; color: #6a5145; font-family: $display; font-size: 2rem; }
+.avatarPreview img { width: 100%; height: 100%; object-fit: cover; }
+.photoActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.fileInput { display: none; }
+.photoButton, .removePhotoButton { min-height: 36px; padding: 0 12px; border: 1px solid $tertiary; border-radius: 8px; background: #fffefa; color: #5f5c54; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.photoButton:hover, .removePhotoButton:hover { background: #f8f6f1; }
+.photoHint { width: 100%; color: #898276; font-size: 0.72rem; }
 .form button[type="submit"] { width: 100%; margin: 18px 0 12px; }
 .secondaryAction { width: 100%; min-height: 43px; border: 1px solid $tertiary; border-radius: 9px; background: #fffefa; color: #5f5c54; font-size: 0.84rem; font-weight: 580; cursor: pointer; }
 .secondaryAction:hover { background: #f8f6f1; }
@@ -21,6 +29,5 @@
   .aside { min-height: 132px; padding: 21px 25px; flex-direction: row; align-items: center; gap: 20px; }
   .asideMark { width: 39px; height: 39px; flex: 0 0 auto; }
   .asideQuote { margin: 0; font-size: 1.2rem; }
-  .asideNote { display: none; }
   .formPanel { padding: 31px 25px 35px; }
 }

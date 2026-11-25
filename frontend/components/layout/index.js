@@ -27,10 +27,11 @@ const Layout = ({ children }) => {
           content="Um espaço local para escrever, organizar projetos e guardar suas ideias."
         />
         <meta name="theme-color" content="#f8f7f4" />
+        <link rel="icon" type="image/svg+xml" href="/brand-reference.svg" />
       </Head>
       <header className={styles.headerBar}>
         <a className={styles.logo} href="/" aria-label="Notion Local, início">
-          <span className={styles.logoMark} aria-hidden="true">n</span>
+          <img className={styles.logoMark} src="/brand-reference.svg" alt="" />
           <span>notion<span className={styles.logoLocal}>.local</span></span>
         </a>
         <nav className={styles.nav} aria-label="Navegação principal">
@@ -46,7 +47,11 @@ const Layout = ({ children }) => {
                   aria-expanded={isContextMenuOpen}
                   onClick={() => setIsContextMenuOpen((open) => !open)}
                 >
-                  <span>V</span>
+                  {state?.profile?.profileImage ? (
+                    <img src={state.profile.profileImage} alt="" />
+                  ) : (
+                    <span>{(state?.profile?.name || "U").trim().charAt(0).toUpperCase()}</span>
+                  )}
                 </button>
                 {isContextMenuOpen && (
                   <ContextMenu

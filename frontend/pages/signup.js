@@ -29,6 +29,10 @@ const form = {
       type: "password",
       label: "Senha",
       required: true,
+      minLength: 8,
+      pattern: "(?=.*[^A-Za-z0-9\\s]).{8,}",
+      title: "Use no mínimo 8 caracteres e inclua um caractere especial.",
+      autoComplete: "new-password",
       value: "",
     },
   ],
@@ -92,7 +96,7 @@ const SignupPage = () => {
   return (
     <section className={styles.shell}>
       <aside className={styles.aside}>
-        <span className={styles.asideMark} aria-hidden="true">n</span>
+        <img className={styles.asideMark} src="/brand-reference.svg" alt="" />
         <blockquote className={styles.asideQuote}>Toda grande organização começa com uma página.</blockquote>
       </aside>
       <div className={styles.formPanel}>
@@ -108,10 +112,15 @@ const SignupPage = () => {
             type={input.type}
             label={input.label}
             required={input.required}
+            minLength={input.minLength}
+            pattern={input.pattern}
+            title={input.title}
+            autoComplete={input.autoComplete}
             value={formData[input.id]}
             setValue={(value) => handleInputChange(input.id, value)}
           />
         ))}
+        <p className={styles.fieldHint}>Use pelo menos 8 caracteres e inclua um símbolo especial, como !, @ ou #.</p>
         {notice.message && (
           <Notice status={notice.type} mini>
             {notice.message}

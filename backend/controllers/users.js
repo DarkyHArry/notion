@@ -157,6 +157,7 @@ const getUser = async (req, res, next) => {
       userId: user._id.toString(),
       email: user.email,
       name: user.name,
+      profileImage: user.profileImage || null,
       pages: user.pages,
     });
   } catch (err) {
@@ -169,8 +170,18 @@ const updateUser = async (req, res, next) => {
   const name = req.body.name;
   const email = req.body.email;
   const password = req.body.password;
+  const hasProfileImage = Object.prototype.hasOwnProperty.call(req.body, "profileImage");
+  const profileImage = req.body.profileImage;
 
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const err = new Error(errors.array()[0].msg);
+      err.statusCode = 422;
+      err.data = errors.array();
+      throw err;
+    }
+
     const user = await User.findById(userId);
 
     if (!userId || !user) {
@@ -186,6 +197,7 @@ const updateUser = async (req, res, next) => {
 
     user.name = name;
     user.email = email;
+    if (hasProfileImage) user.profileImage = profileImage;
 
     const savedUser = await user.save();
 
@@ -194,6 +206,7 @@ const updateUser = async (req, res, next) => {
       userId: savedUser._id.toString(),
       name: savedUser.name,
       email: savedUser.email,
+      profileImage: savedUser.profileImage || null,
     });
   } catch (err) {
     next(err);

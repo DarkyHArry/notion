@@ -13,6 +13,10 @@ const form = {
       type: "password",
       label: "New Password",
       required: true,
+      minLength: 8,
+      pattern: "(?=.*[^A-Za-z0-9\\s]).{8,}",
+      title: "Use no mínimo 8 caracteres e inclua um caractere especial.",
+      autoComplete: "new-password",
       value: "",
     },
   ],
@@ -82,11 +86,16 @@ const ResetPasswordPage = () => {
               type={input.type}
               label={input.label}
               required={input.required}
+              minLength={input.minLength}
+              pattern={input.pattern}
+              title={input.title}
+              autoComplete={input.autoComplete}
               value={formData[input.id]}
               setValue={(value) => handleInputChange(input.id, value)}
             />
           );
         })}
+        <p>Use pelo menos 8 caracteres e inclua um símbolo especial.</p>
         {notice.message && (
           <Notice status={notice.type} mini>
             {notice.message}

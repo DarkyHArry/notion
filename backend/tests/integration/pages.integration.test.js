@@ -116,4 +116,53 @@ describe("page API and persistence", () => {
       })
     );
   });
+
+  it("requires a long password with a special character during signup", async () => {
+    await request(app)
+      .post("/users/signup")
+      .send({ email: "weak@example.test", password: "abcdefgh", name: "Weak" })
+      .expect(422);
+
+    await request(app)
+      .post("/users/signup")
+      .send({ email: "short@example.test", password: "Abc!123", name: "Short" })
+      .expect(422);
+
+    await expect(User.countDocuments()).resolves.toBe(0);
+  });
+
+  it("saves a profile photo and enforces the password policy on account updates", async () => {
+    const { agent, userId } = await createActivatedUser("profile@example.test");
+    const profileImage = `data:image/png;base64,${Buffer.from("profile-pic").toString("base64")}`;
+
+    await agent
+      .put("/users/account")
+      .send({ name: "Profile Owner", email: "profile@example.test", profileImage })
+      .expect(201)
+      .then((response) => {
+        expect(response.body).toMatchObject({ name: "Profile Owner", profileImage });
+      });
+
+    const savedUser = await User.findById(userId);
+    expect(savedUser.profileImage).toBe(profileImage);
+    await agent.get("/users/account").expect(200).then((response) => {
+      expect(response.body.profileImage).toBe(profileImage);
+    });
+
+    await agent
+      .put("/users/account")
+      .send({ name: "Profile Owner", email: "profile@example.test", password: "abcdefgh" })
+      .expect(422);
+
+    await agent
+      .put("/users/account")
+      .send({ name: "Profile Owner", email: "profile@example.test", password: "Abcdefg!" })
+      .expect(201);
+
+    await agent
+      .put("/users/account")
+      .send({ name: "Profile Owner", email: "profile@example.test", profileImage: null })
+      .expect(201)
+      .then((response) => expect(response.body.profileImage).toBeNull());
+  });
 });

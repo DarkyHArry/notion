@@ -22,6 +22,7 @@ const form = {
       type: "password",
       label: "Senha",
       required: true,
+      autoComplete: "current-password",
       value: "",
     },
   ],
@@ -87,9 +88,8 @@ const LoginPage = () => {
   return (
     <section className={styles.shell}>
       <aside className={styles.aside}>
-        <span className={styles.asideMark} aria-hidden="true">n</span>
+        <img className={styles.asideMark} src="/brand-reference.svg" alt="" />
         <blockquote className={styles.asideQuote}>Um lugar calmo para as ideias encontrarem forma.</blockquote>
-        <span className={styles.asideNote}>Notion Local · seus dados ficam aqui.</span>
       </aside>
       <div className={styles.formPanel}>
         <div className={styles.eyebrow}>BEM-VINDO DE VOLTA</div>
@@ -105,6 +105,7 @@ const LoginPage = () => {
               type={input.type}
               label={input.label}
               required={input.required}
+              autoComplete={input.autoComplete}
               value={formData[input.id]}
               setValue={(value) => handleInputChange(input.id, value)}
             />
