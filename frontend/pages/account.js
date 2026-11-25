@@ -1,8 +1,9 @@
 import { useState } from "react";
-import cookies from "next-cookies";
+import { hasAuthToken } from "../utils/auth";
 
 import Input from "../components/input";
 import Notice from "../components/notice";
+import styles from "../styles/auth.module.scss";
 
 const form = {
   id: "signup",
@@ -10,28 +11,28 @@ const form = {
     {
       id: "name",
       type: "text",
-      label: "Name",
+      label: "Nome",
       required: true,
       value: "",
     },
     {
       id: "email",
       type: "email",
-      label: "E-Mail Address",
+      label: "E-mail",
       required: true,
       value: "",
     },
     {
       id: "password",
       type: "password",
-      label: "Password",
+      label: "Nova senha (opcional)",
       required: false,
       value: "",
     },
   ],
   submitButton: {
     type: "submit",
-    label: "Update Account",
+    label: "Salvar alterações",
   },
 };
 
@@ -70,18 +71,26 @@ const AccountPage = ({ user }) => {
       if (data.errCode) {
         setNotice({ type: "ERROR", message: data.message });
       } else {
-        setNotice({ type: "SUCCESS", message: "Successfully updated." });
+        setNotice({ type: "SUCCESS", message: "Alterações salvas." });
       }
     } catch (err) {
       console.log(err);
-      setNotice({ type: "ERROR", message: "Something unexpected happened." });
+      setNotice({ type: "ERROR", message: "Não foi possível salvar as alterações." });
     }
   };
 
   return (
-    <>
-      <h1 className="pageHeading">Account</h1>
-      <form id={form.id} method="post" onSubmit={handleSubmit}>
+    <section className={styles.shell}>
+      <aside className={styles.aside}>
+        <span className={styles.asideMark} aria-hidden="true">n</span>
+        <blockquote className={styles.asideQuote}>Seu espaço, do seu jeito.</blockquote>
+        <span className={styles.asideNote}>Dados de perfil salvos localmente.</span>
+      </aside>
+      <div className={styles.formPanel}>
+      <div className={styles.eyebrow}>PREFERÊNCIAS</div>
+      <h1 className={styles.heading}>Minha conta</h1>
+      <p className={styles.intro}>Atualize seus dados de acesso.</p>
+      <form className={styles.form} id={form.id} method="post" onSubmit={handleSubmit}>
         {form.inputs.map((input, key) => {
           return (
             <Input
@@ -103,18 +112,17 @@ const AccountPage = ({ user }) => {
         )}
         <button type={form.submitButton.type}>{form.submitButton.label}</button>
       </form>
-    </>
+      </div>
+    </section>
   );
 };
 
 export const getServerSideProps = async (context) => {
-  const { token } = cookies(context);
-  const res = context.res;
+  const token = hasAuthToken(context);
   const req = context.req;
 
   if (!token) {
-    res.writeHead(302, { Location: `/login` });
-    res.end();
+    return { redirect: { destination: "/login", permanent: false } };
   }
 
   try {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import matchSorter from "match-sorter";
+import { matchSorter } from "match-sorter";
 
 import styles from "./styles.module.scss";
 

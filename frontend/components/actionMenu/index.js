@@ -1,5 +1,4 @@
 import styles from "./styles.module.scss";
-import TrashIcon from "../../images/trash.svg";
 
 const MENU_WIDTH = 150;
 const MENU_HEIGHT = 40;
@@ -33,7 +32,7 @@ const ActionMenu = ({ position, actions }) => {
           tabIndex="0"
           onClick={() => actions.deleteBlock()}
         >
-          <img src={TrashIcon} alt="Trash Icon" />
+          <img src="/icons/trash.svg" alt="" />
         </span>
       </div>
     </div>

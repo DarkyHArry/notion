@@ -1,4 +1,4 @@
-@import "../../shared/variables.scss";
+@use "../../shared/variables.scss" as *;
 
 .inputWrapper {
   margin: 1rem 0;
@@ -8,22 +8,24 @@
     color: $text;
     font-family: $regular;
     font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: +0.5px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
   }
   input {
     width: calc(100% - 1rem);
     max-width: 24rem;
     height: 2.9375rem;
-    background: #fafafa;
-    border: 1px solid #e3e3e3;
-    border-radius: 0.5rem;
+    background: #fffefa;
+    border: 1px solid #dfdcd5;
+    border-radius: 0.65rem;
     padding: 1rem;
     font-size: 1rem;
     font-family: $regular;
     color: $text;
   }
   input:focus {
-    background: $tertiary;
+    border-color: #b6957c;
+    background: #fffefa;
   }
 }

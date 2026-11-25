@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import { DragDropContext, Droppable } from "react-beautiful-dnd";
+import { DragDropContext, Droppable } from "@hello-pangea/dnd";
 
 import EditableBlock from "../editableBlock";
 import Notice from "../notice";
@@ -29,23 +29,15 @@ import { objectId, setCaretToEnd } from "../../utils";
 // ]
 
 const EditablePage = ({ id, fetchedBlocks, err }) => {
-  if (err) {
-    return (
-      <Notice status="ERROR">
-        <h3>Something went wrong 💔</h3>
-        <p>Have you tried to restart the app at '/' ?</p>
-      </Notice>
-    );
-  }
-
   const router = useRouter();
-  const [blocks, setBlocks] = useState(fetchedBlocks);
+  const [blocks, setBlocks] = useState(fetchedBlocks || []);
   const [currentBlockId, setCurrentBlockId] = useState(null);
 
   const prevBlocks = usePrevious(blocks);
 
   // Update the database whenever blocks change
   useEffect(() => {
+    if (err || !id) return;
     const updatePageOnServer = async (blocks) => {
       try {
         await fetch(`${process.env.NEXT_PUBLIC_API}/pages/${id}`, {
@@ -67,6 +59,7 @@ const EditablePage = ({ id, fetchedBlocks, err }) => {
 
   // Handling the cursor and focus on adding and deleting blocks
   useEffect(() => {
+    if (err || !id) return;
     // If a new block was added, move the caret to it
     if (prevBlocks && prevBlocks.length + 1 === blocks.length) {
       const nextBlockPosition =
@@ -111,6 +104,15 @@ const EditablePage = ({ id, fetchedBlocks, err }) => {
       console.log(err);
     }
   };
+
+  if (err) {
+    return (
+      <Notice status="ERROR">
+        <h3>Não foi possível abrir esta página</h3>
+        <p>Confira se a API local está em execução e tente novamente.</p>
+      </Notice>
+    );
+  }
 
   const updateBlockHandler = (currentBlock) => {
     const index = blocks.map((b) => b._id).indexOf(currentBlock.id);
@@ -181,8 +183,8 @@ const EditablePage = ({ id, fetchedBlocks, err }) => {
     <>
       {isNewPublicPage && (
         <Notice dismissible>
-          <h4>Hey 👋 You just created a public page.</h4>
-          <p>It will be automatically deleted after 24 hours.</p>
+          <h4>Esta página pública foi criada agora.</h4>
+          <p>Ela será removida automaticamente em 24 horas.</p>
         </Notice>
       )}
       <DragDropContext onDragEnd={onDragEndHandler}>

@@ -1,10 +1,11 @@
 import { useState, useContext } from "react";
 import { useRouter } from "next/router";
-import cookies from "next-cookies";
+import { hasAuthToken } from "../utils/auth";
 
 import { UserDispatchContext } from "../context/UserContext";
 import Notice from "../components/notice";
 import Input from "../components/input";
+import styles from "../styles/auth.module.scss";
 
 const form = {
   id: "login",
@@ -12,25 +13,25 @@ const form = {
     {
       id: "email",
       type: "email",
-      label: "E-Mail Address",
+      label: "E-mail",
       required: true,
       value: "",
     },
     {
       id: "password",
       type: "password",
-      label: "Password",
+      label: "Senha",
       required: true,
       value: "",
     },
   ],
   submitButton: {
     type: "submit",
-    label: "Login",
+    label: "Entrar",
   },
   button: {
     type: "button",
-    label: "Forgot password ?",
+    label: "Esqueci minha senha",
   },
 };
 
@@ -73,7 +74,7 @@ const LoginPage = () => {
       }
     } catch (err) {
       console.log(err);
-      setNotice({ type: "ERROR", message: "Something unexpected happened." });
+      setNotice({ type: "ERROR", message: "Não foi possível entrar. Confira se a API local está em execução." });
       dispatch({ type: "LOGOUT" });
     }
   };
@@ -84,9 +85,17 @@ const LoginPage = () => {
   };
 
   return (
-    <>
-      <h1 className="pageHeading">Login</h1>
-      <form id={form.id} onSubmit={handleSubmit}>
+    <section className={styles.shell}>
+      <aside className={styles.aside}>
+        <span className={styles.asideMark} aria-hidden="true">n</span>
+        <blockquote className={styles.asideQuote}>Um lugar calmo para as ideias encontrarem forma.</blockquote>
+        <span className={styles.asideNote}>Notion Local · seus dados ficam aqui.</span>
+      </aside>
+      <div className={styles.formPanel}>
+        <div className={styles.eyebrow}>BEM-VINDO DE VOLTA</div>
+        <h1 className={styles.heading}>Entre no seu espaço</h1>
+        <p className={styles.intro}>Acesse suas páginas e continue de onde parou.</p>
+      <form className={styles.form} id={form.id} onSubmit={handleSubmit}>
         {form.inputs.map((input, key) => {
           return (
             <Input
@@ -107,26 +116,20 @@ const LoginPage = () => {
           </Notice>
         )}
         <button type={form.submitButton.type}>{form.submitButton.label}</button>
-        <button type={form.button.type} onClick={handlePasswordReset}>
+        <button className={styles.secondaryAction} type={form.button.type} onClick={handlePasswordReset}>
           {form.button.label}
         </button>
       </form>
-      <p>
-        Don't have an account yet?{" "}
-        <a href="/signup" rel="noreferrer noopener">
-          <strong>Sign up here.</strong>
-        </a>
-      </p>
-    </>
+      <p className={styles.footnote}>Ainda não tem conta? <a href="/signup">Criar uma conta</a></p>
+      </div>
+    </section>
   );
 };
 
 export const getServerSideProps = (context) => {
-  const { token } = cookies(context);
-  const res = context.res;
+  const token = hasAuthToken(context);
   if (token) {
-    res.writeHead(302, { Location: `/account` });
-    res.end();
+    return { redirect: { destination: "/account", permanent: false } };
   }
   return { props: {} };
 };

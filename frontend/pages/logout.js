@@ -1,12 +1,11 @@
 import { useEffect } from "react";
-import useRouter from "next/router";
-
-import cookies from "next-cookies";
+import { useRouter } from "next/router";
+import { hasAuthToken } from "../utils/auth";
 
 const LogoutPage = () => {
+  const router = useRouter();
   useEffect(() => {
     const logoutOnServer = async () => {
-      const router = useRouter;
       try {
         await fetch(`${process.env.NEXT_PUBLIC_API}/users/logout`, {
           method: "POST",
@@ -24,7 +23,7 @@ const LogoutPage = () => {
 };
 
 export const getServerSideProps = async (context) => {
-  const { token } = cookies(context);
+  const token = hasAuthToken(context);
   const res = context.res;
 
   if (!token) {

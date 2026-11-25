@@ -3,29 +3,16 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 
 import { UserStateContext } from "../../context/UserContext";
-
-import Button from "../button";
 import ContextMenu from "../contextMenu";
 import styles from "./styles.module.scss";
-import GithubIcon from "../../images/github.svg";
-import UserIcon from "../../images/user.svg";
 
 const Layout = ({ children }) => {
   const router = useRouter();
   const state = useContext(UserStateContext);
   const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
+  const isAuth = state?.isAuth;
 
-  const isLoginPage = router.pathname === "/login";
-  const isAuth = state.isAuth;
-
-  const toggleContextMenu = () => {
-    setIsContextMenuOpen(!isContextMenuOpen);
-  };
-
-  const closeContextMenu = () => {
-    setIsContextMenuOpen(false);
-  };
-
+  const closeContextMenu = () => setIsContextMenuOpen(false);
   const handleNavigation = (path) => {
     closeContextMenu();
     router.push(path);
@@ -34,67 +21,58 @@ const Layout = ({ children }) => {
   return (
     <div id="layoutRoot">
       <Head>
-        <title>Notion Clone</title>
-        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+        <title>Notion Local — suas ideias, em seu lugar</title>
+        <meta
+          name="description"
+          content="Um espaço local para escrever, organizar projetos e guardar suas ideias."
+        />
+        <meta name="theme-color" content="#f8f7f4" />
       </Head>
       <header className={styles.headerBar}>
-        <div className={styles.logo}>
-          <a href="/" role="link" tabIndex="0">
-            notion<span style={{ fontSize: "1.25rem" }}>.clone</span>
-          </a>
-        </div>
-        <nav className={styles.nav}>
-          {!isLoginPage && !isAuth && <Button href="/login">Login</Button>}
-          {!isLoginPage && isAuth && (
-            <div className={styles.user}>
-              <span
-                role="button"
-                tabIndex="0"
-                onClick={() => toggleContextMenu()}
-              >
-                <img src={UserIcon} alt="User Icon" />
-              </span>
-            </div>
-          )}
-          {!isLoginPage && isAuth && isContextMenuOpen && (
-            <ContextMenu
-              menuItems={[
-                {
-                  id: "pages",
-                  label: "Pages",
-                  action: () => handleNavigation("/pages"),
-                },
-                {
-                  id: "account",
-                  label: "Account",
-                  action: () => handleNavigation("/account"),
-                },
-                {
-                  id: "logout",
-                  label: "Logout",
-                  action: () => handleNavigation("/logout"),
-                },
-              ]}
-              closeAction={() => closeContextMenu()}
-              isTopNavigation={true}
-            />
+        <a className={styles.logo} href="/" aria-label="Notion Local, início">
+          <span className={styles.logoMark} aria-hidden="true">n</span>
+          <span>notion<span className={styles.logoLocal}>.local</span></span>
+        </a>
+        <nav className={styles.nav} aria-label="Navegação principal">
+          <a className={styles.navLink} href="/">Início</a>
+          {isAuth ? (
+            <>
+              <a className={styles.navLink} href="/pages">Minhas páginas</a>
+              <div className={styles.userMenu}>
+                <button
+                  className={styles.profileButton}
+                  type="button"
+                  aria-label="Abrir menu da conta"
+                  aria-expanded={isContextMenuOpen}
+                  onClick={() => setIsContextMenuOpen((open) => !open)}
+                >
+                  <span>V</span>
+                </button>
+                {isContextMenuOpen && (
+                  <ContextMenu
+                    menuItems={[
+                      { id: "pages", label: "Minhas páginas", action: () => handleNavigation("/pages") },
+                      { id: "account", label: "Minha conta", action: () => handleNavigation("/account") },
+                      { id: "logout", label: "Sair", action: () => handleNavigation("/logout") },
+                    ]}
+                    closeAction={closeContextMenu}
+                    isTopNavigation
+                  />
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <a className={styles.navLink} href="/login">Entrar</a>
+              <a className={styles.navCta} href="/signup">Criar conta <span aria-hidden="true">↗</span></a>
+            </>
           )}
         </nav>
       </header>
       <main className={styles.content}>{children}</main>
       <footer className={styles.footerBar}>
-        <hr className={styles.hr} />
-        <div className={styles.github}>
-          <a
-            href="https://github.com/konstantinmuenster/notion-clone"
-            rel="noopener noreferrer"
-            role="link"
-            tabIndex="0"
-          >
-            <img src={GithubIcon} alt="Github Icon" />
-          </a>
-        </div>
+        <span>Um espaço simples para suas ideias.</span>
+        <span className={styles.footerStorage}>Armazenamento local · JSON</span>
       </footer>
     </div>
   );

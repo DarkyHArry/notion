@@ -1,71 +1,63 @@
-@import "../../shared/variables.scss";
+@use "../../shared/variables.scss" as *;
 
 .block {
-  padding: 0.25rem;
-  // Better support for safari
+  min-height: 1.8rem;
+  margin: 0 0 0.46rem;
+  padding: 0.24rem 0.28rem;
+  border-radius: 5px;
+  color: #3a3934;
+  line-height: 1.65;
+  transition: background 120ms ease;
   -webkit-user-select: text;
   user-select: text;
 }
 
-.block:focus,
-.isDragging,
-.blockSelected {
-  background: $tertiary;
-  outline-color: $tertiary;
-  & ~ .dragHandle {
-    opacity: 1;
-  }
+.block[data-tag="h1"] {
+  margin: 0.6rem 0 0.7rem;
+  color: #292822;
+  font-family: $display;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-weight: 480;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
 }
 
-.placeholder {
-  color: rgba(72, 72, 72, 0.25);
+.block[data-tag="h2"] {
+  margin-top: 1.2rem;
+  color: #302f29;
+  font-family: $display;
+  font-size: 1.75rem;
+  font-weight: 490;
+  letter-spacing: -0.035em;
 }
 
-.draggable .block {
-  display: inline-block;
-  width: calc(100% - 1rem);
-}
+.block[data-tag="h3"] { margin-top: 0.8rem; font-size: 1.18rem; font-weight: 650; }
+.block:focus, .isDragging, .blockSelected { background: #f6f3ee; outline: none; }
+.placeholder { color: #b1ada4; }
+.placeholder[data-tag="h1"] { color: #a9a49a; }
 
-.draggable:hover {
-  .block {
-    background: #fafafa;
-    outline-color: $tertiary;
-  }
-  .dragHandle {
-    opacity: 1;
-  }
-}
+.draggable { position: relative; padding-left: 17px; }
+.draggable .block { display: block; width: 100%; }
+.draggable:hover .block { background: rgba(248, 246, 241, 0.72); }
+.draggable:hover .dragHandle, .block:focus ~ .dragHandle, .blockSelected ~ .dragHandle, .isDragging ~ .dragHandle { opacity: 1; }
 
 .dragHandle {
+  position: absolute;
+  top: 0.51rem;
+  left: -4px;
+  width: 18px;
+  height: 21px;
+  display: grid;
+  place-items: center;
   opacity: 0;
-  display: inline-block;
-  width: 1rem;
-  img {
-    display: block;
-    margin: auto;
-  }
+  border-radius: 4px;
+  cursor: grab;
+  transition: opacity 120ms ease, background 120ms ease;
 }
+.dragHandle:hover { background: #efebe4; }
+.dragHandle img { display: block; width: 13px; height: 13px; opacity: 0.65; }
 
-.image {
-  display: inline-block;
-  width: calc(100% - 1rem);
-  padding: 0.25rem;
-  img {
-    display: block;
-    max-height: 600px;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-}
-
-.blockSelected.image {
-  opacity: 0.75;
-}
-
-.fileInputLabel {
-  display: block;
-  padding: 0.5rem 0.25rem;
-  color: #888888;
-  font-size: 0.875rem;
-  letter-spacing: 0.5px;
-}
+.image { display: inline-block; width: calc(100% - 1rem); padding: 0.6rem 0.25rem; }
+.image img { display: block; max-height: 600px; max-width: 100%; margin: 0 auto; border-radius: 8px; }
+.blockSelected.image { opacity: 0.75; }
+.fileInputLabel { display: block; padding: 0.8rem 0.25rem; color: #89847b; font-size: 0.82rem; }

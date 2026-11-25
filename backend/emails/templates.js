@@ -15,7 +15,7 @@ const globalStyle = `
         display: inline-block;
         margin: 16px 0;
         border: 2px solid #0F2E53;
-        border-radius: 8px; 
+        border-radius: 8px;
         padding: 6px 12px;
     }
 `;

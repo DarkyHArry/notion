@@ -17,17 +17,16 @@ const contextMenu = ({ menuItems, closeAction, isTopNavigation = false }) => {
   return (
     <div ref={ref} className={styles.menuWrapper} style={{ ...position }}>
       <div className={styles.menu}>
-        {menuItems.map((item, key) => {
+        {menuItems.map((item) => {
           return (
-            <div
-              key={key}
+            <button
+              key={item.id}
+              type="button"
               className={styles.item}
-              role="button"
-              tabIndex="0"
               onClick={item.action}
             >
               {item.label}
-            </div>
+            </button>
           );
         })}
       </div>

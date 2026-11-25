@@ -1,10 +1,11 @@
 import { useState, useContext } from "react";
 import { useRouter } from "next/router";
-import cookies from "next-cookies";
+import { hasAuthToken } from "../utils/auth";
 
 import { UserDispatchContext } from "../context/UserContext";
 import Input from "../components/input";
 import Notice from "../components/notice";
+import styles from "../styles/auth.module.scss";
 
 const form = {
   id: "signup",
@@ -12,28 +13,28 @@ const form = {
     {
       id: "name",
       type: "text",
-      label: "Name",
+      label: "Nome",
       required: true,
       value: "",
     },
     {
       id: "email",
       type: "email",
-      label: "E-Mail Address",
+      label: "E-mail",
       required: true,
       value: "",
     },
     {
       id: "password",
       type: "password",
-      label: "Password",
+      label: "Senha",
       required: true,
       value: "",
     },
   ],
   submitButton: {
     type: "submit",
-    label: "Sign up",
+    label: "Criar conta",
   },
 };
 
@@ -75,8 +76,7 @@ const SignupPage = () => {
         dispatch({ type: "LOGIN" });
         setNotice({
           type: "SUCCESS",
-          message:
-            "Success! Check your inbox to confirm your email. You will now be redirected.",
+          message: "Conta criada. Você será redirecionado para suas páginas.",
         });
         setTimeout(() => {
           router.push("/pages");
@@ -84,18 +84,25 @@ const SignupPage = () => {
       }
     } catch (err) {
       console.log(err);
-      setNotice({ type: "ERROR", message: "Something unexpected happened." });
+      setNotice({ type: "ERROR", message: "Não foi possível criar sua conta. Confira se a API local está em execução." });
       dispatch({ type: "LOGOUT" });
     }
   };
 
   return (
-    <>
-      <h1 className="pageHeading">Signup</h1>
-      <form id={form.id} method="post" onSubmit={handleSubmit}>
-        {form.inputs.map((input, key) => {
-          return (
-            <Input
+    <section className={styles.shell}>
+      <aside className={styles.aside}>
+        <span className={styles.asideMark} aria-hidden="true">n</span>
+        <blockquote className={styles.asideQuote}>Toda grande organização começa com uma página.</blockquote>
+        <span className={styles.asideNote}>Notion Local · armazenamento JSON.</span>
+      </aside>
+      <div className={styles.formPanel}>
+        <div className={styles.eyebrow}>SEU ESPAÇO COMEÇA AQUI</div>
+        <h1 className={styles.heading}>Crie sua conta</h1>
+        <p className={styles.intro}>Guarde seus projetos e ideias em um espaço só seu.</p>
+      <form className={styles.form} id={form.id} method="post" onSubmit={handleSubmit}>
+        {form.inputs.map((input, key) => (
+          <Input
             key={key}
             formId={form.id}
             id={input.id}
@@ -104,9 +111,8 @@ const SignupPage = () => {
             required={input.required}
             value={formData[input.id]}
             setValue={(value) => handleInputChange(input.id, value)}
-            />
-            );
-          })}
+          />
+        ))}
         {notice.message && (
           <Notice status={notice.type} mini>
             {notice.message}
@@ -114,17 +120,17 @@ const SignupPage = () => {
         )}
         <button type={form.submitButton.type}>{form.submitButton.label}</button>
       </form>
-      <p>Sign up to create private pages that exist forever.</p>
-    </>
+      <p className={styles.footnote}>Já tem uma conta? <a href="/login">Entrar</a></p>
+      </div>
+    </section>
   );
 };
 
 export const getServerSideProps = (context) => {
-  const { token } = cookies(context);
+  const token = hasAuthToken(context);
   const res = context.res;
   if (token) {
-    res.writeHead(302, { Location: `/account` });
-    res.end();
+    return { redirect: { destination: "/account", permanent: false } };
   }
   return { props: {} };
 };

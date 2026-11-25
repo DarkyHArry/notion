@@ -1,23 +1,28 @@
-# Plano do trabalho
+# Plano de atualização
 
-Objetivo: atender à proposta de Qualidade de Software, Testes e Integração Contínua e manter o backend local, usando arquivo JSON como solicitado pelo professor.
+## Objetivo
+
+Atualizar o clone de seis anos com dependências mantidas, uma interface responsiva inspirada na apresentação do Notion oficial e no uso editorial de tipografia da Anthropic, preservando o backend local com persistência em JSON.
 
 ## Etapas e critérios de conclusão
 
-1. **Ler a proposta e mapear o projeto** — identificar fluxos críticos e os testes exigidos.
-2. **Implementar o armazenamento local JSON** — persistir usuários e páginas sem serviço de banco externo, com inicialização automática, validação do arquivo, escrita atômica e isolamento de dados nos testes.
-3. **Manter a API e cobrir regras unitárias** — verificar autenticação, validação e regras de acesso.
-4. **Cobrir integração e jornada completa** — exercitar sucesso, erros, códigos HTTP, persistência e o fluxo cadastro/login/criação/leitura/atualização/remoção.
-5. **Automatizar no GitHub Actions** — instalar dependências e executar as três categorias de teste em pushes e pull requests para `main` e `master`.
-6. **Documentar e publicar** — documentar instalação e comandos reproduzíveis, executar a suíte completa, e só então publicar no repositório privado `DarkyHArry/notion`.
+1. **Revisar a proposta e a estrutura** — mapear páginas, API, armazenamento local e critérios de qualidade.
+2. **Manter a persistência JSON** — confirmar que usuários e páginas continuam no arquivo local e que os testes usam dados isolados.
+3. **Atualizar dependências e interface** — usar versões recentes compatíveis, atualizar formulários e editor e conferir layout responsivo.
+4. **Executar as verificações** — reinstalar dependências, rodar as suítes unitária, integração e ponta a ponta, compilar o frontend e revisar auditorias.
+5. **Abrir o projeto localmente** — iniciar API e frontend com dados de demonstração isolados e conferir os fluxos no navegador.
+6. **Publicar após aprovação dos testes** — revisar os arquivos que serão enviados, criar o commit e enviá-lo ao repositório privado `DarkyHArry/notion` somente quando as verificações estiverem aprovadas.
 
-## Estado
+## Estado desta execução
 
-- [x] Requisitos do PDF revisados.
-- [x] Backend alterado para persistência JSON local.
-- [x] Testes unitários e de integração executados após a mudança de armazenamento.
-- [x] Reexecutar a suíte completa após as alterações finais.
-- [x] Publicar os arquivos testados no repositório privado.
-- [x] Confirmar que o GitHub Actions passou no commit publicado.
+- [x] Persistência JSON local e isolamento nos testes presentes no projeto.
+- [x] Dependências do frontend e backend atualizadas.
+- [x] Nova apresentação para início, editor, lista de páginas e conta.
+- [x] Documentação atualizada para os requisitos atuais.
+- [x] Testes do backend (17) e build de produção do frontend aprovados após as alterações finais.
+- [x] Fluxo de criação e edição conferido no navegador; título validado na API JSON local.
 
-O commit principal publicado é `dc7a87cc5d8a70e2dd13502feb94c36ad7f67e74`; o workflow `Quality checks` passou. O arquivo de dados local e as credenciais ficam fora do Git.
+O envio ao repositório privado `DarkyHArry/notion` ocorre após a revisão final dos arquivos do commit.
+As auditorias de produção não encontraram vulnerabilidades. A auditoria completa do backend ainda aponta 19 alertas moderados em ferramentas de desenvolvimento/teste.
+
+As fontes usadas na interface são Figtree Variable e Source Serif 4, distribuídas localmente e com licenças abertas. Elas oferecem um contraste entre sans-serif de interface e serif editorial semelhante à direção tipográfica de referência, sem incorporar fontes proprietárias.

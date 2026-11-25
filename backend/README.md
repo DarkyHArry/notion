@@ -26,13 +26,13 @@ npm run test:ci
 
 #### /users
 
-- POST */users/signup* 
-- POST */users/login* 
-- POST */users/logout* 
-- GET */users/account* 
-- POST */users/resetToken* 
-- POST */users/resetPassword* 
-- POST */users/activate* 
+- POST */users/signup*
+- POST */users/login*
+- POST */users/logout*
+- GET */users/account*
+- POST */users/resetToken*
+- POST */users/resetPassword*
+- POST */users/activate*
 
 #### /pages
 

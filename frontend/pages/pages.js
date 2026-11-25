@@ -1,105 +1,92 @@
 import { useState } from "react";
-import cookies from "next-cookies";
+import Link from "next/link";
+import { hasAuthToken } from "../utils/auth";
 
 import Card from "../components/card";
-import Button from "../components/button";
 import Notice from "../components/notice";
+import styles from "../styles/pages.module.scss";
 
-const PagesPage = ({ pages }) => {
-  const initialPages = pages || [];
-  const [cards, setCards] = useState(initialPages.map((data) => data.page));
+const API_URL = process.env.NEXT_PUBLIC_API || "http://localhost:8080";
+
+const PagesPage = ({ pages = [], loadError = false }) => {
+  const [cards, setCards] = useState(pages.map((data) => data.page).filter(Boolean));
+  const [message, setMessage] = useState("");
 
   const deleteCard = async (pageId) => {
     try {
-      await fetch(`${process.env.NEXT_PUBLIC_API}/pages/${pageId}`, {
+      const response = await fetch(`${API_URL}/pages/${pageId}`, {
         method: "DELETE",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
       });
-      const cardIndex = cards.map((page) => page._id).indexOf(pageId);
-      const updatedCards = [...cards];
-      updatedCards.splice(cardIndex, 1);
-      setCards(updatedCards);
-    } catch (err) {
-      console.log(err);
+      const data = await response.json();
+      if (!response.ok || data.errCode) throw new Error(data.message || "Não foi possível excluir a página.");
+      setCards((current) => current.filter((page) => page._id !== pageId));
+      setMessage("Página excluída.");
+    } catch (error) {
+      setMessage(error.message || "Não foi possível excluir a página.");
     }
   };
 
   return (
-    <>
-      <h1 className="pageHeading">Pages</h1>
-      <div id="pageList">
-        {cards.length === 0 && (
-          <Notice style={{ marginBottom: "2rem" }}>
-            <h3>Let's go!</h3>
-            <p>Seems like you haven't created any pages so far.</p>
-            <p>How about starting now?</p>
-          </Notice>
-        )}
-        {cards.map((page, key) => {
-          const updatedAtDate = new Date(Date.parse(page.updatedAt));
-          const pageId = page._id;
-          const blocks = page.blocks;
-          return (
-            <Card
-              key={key}
-              pageId={pageId}
-              date={updatedAtDate}
-              content={blocks}
-              deleteCard={(pageId) => deleteCard(pageId)}
-            />
-          );
-        })}
+    <section className={styles.page}>
+      <div className={styles.headingRow}>
+        <div>
+          <div className={styles.eyebrow}>SEU ESPAÇO</div>
+          <h1 className={styles.title}>Minhas páginas</h1>
+          <p className={styles.description}>Notas, projetos e ideias guardadas em um só lugar.</p>
+        </div>
+        <Link href="/" className={styles.newPage}>Criar página <span aria-hidden="true">＋</span></Link>
       </div>
-      <Button href="/">Create A New Page</Button>
-    </>
+
+      {message && <p className={styles.message} role="status">{message}</p>}
+      {loadError && <Notice status="ERROR" mini>Não foi possível carregar suas páginas. Tente novamente em instantes.</Notice>}
+      {!loadError && cards.length === 0 ? (
+        <div className={styles.empty}>
+          <h2>Um espaço em branco, cheio de possibilidades.</h2>
+          <p>Crie sua primeira página para começar a guardar as ideias que não quer perder.</p>
+        </div>
+      ) : (
+        <div className={styles.grid}>
+          {cards.map((page) => (
+            <Card
+              key={page._id}
+              pageId={page._id}
+              date={new Date(page.updatedAt)}
+              content={page.blocks || []}
+              deleteCard={deleteCard}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   );
 };
 
 export const getServerSideProps = async (context) => {
-  const { token } = cookies(context);
-  const res = context.res;
-  const req = context.req;
-
+  const token = hasAuthToken(context);
   if (!token) {
-    res.writeHead(302, { Location: `/login` });
-    res.end();
+    return { redirect: { destination: "/login", permanent: false } };
   }
 
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API}/pages`, {
+    const response = await fetch(`${API_URL}/pages`, {
       method: "GET",
-      credentials: "include",
-      // Forward the authentication cookie to the backend
-      headers: {
-        "Content-Type": "application/json",
-        Cookie: req ? req.headers.cookie : undefined,
-      },
+      headers: { "Content-Type": "application/json", Cookie: context.req?.headers.cookie || "" },
     });
     const data = await response.json();
-    const pageIdList = data.pages;
-    const pages = await Promise.all(
-      pageIdList.map(async (id) => {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/pages/${id}`,
-          {
-            method: "GET",
-            credentials: "include",
-            // Forward the authentication cookie to the backend
-            headers: {
-              "Content-Type": "application/json",
-              Cookie: req ? req.headers.cookie : undefined,
-            },
-          }
-        );
-        return await response.json();
-      })
-    );
-    const filteredPages = pages.filter((page) => !page.errCode);
-    return { props: { pages: filteredPages } };
-  } catch (err) {
-    console.log(err);
-    return { props: {} };
+    if (!response.ok || data.errCode) throw new Error(data.message || "Falha ao carregar páginas");
+
+    const pages = await Promise.all((data.pages || []).map(async (id) => {
+      const pageResponse = await fetch(`${API_URL}/pages/${id}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json", Cookie: context.req?.headers.cookie || "" },
+      });
+      return pageResponse.ok ? pageResponse.json() : null;
+    }));
+    return { props: { pages: pages.filter(Boolean), loadError: false } };
+  } catch (error) {
+    return { props: { pages: [], loadError: true } };
   }
 };
 

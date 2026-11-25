@@ -1,10 +1,10 @@
 import ContentEditable from "react-contenteditable";
-import { Draggable } from "react-beautiful-dnd";
+import React from "react";
+import { Draggable } from "@hello-pangea/dnd";
 
 import styles from "./styles.module.scss";
 import TagSelectorMenu from "../tagSelectorMenu";
 import ActionMenu from "../actionMenu";
-import DragHandleIcon from "../../images/draggable.svg";
 import { setCaretToEnd, getCaretCoordinates, getSelection } from "../../utils";
 
 const CMD_KEY = "/";
@@ -296,7 +296,7 @@ class EditableBlock extends React.Component {
     if (isFirstBlockWithoutHtml && isFirstBlockWithoutSibling) {
       this.setState({
         ...this.state,
-        html: "Type a page title...",
+        html: "Escreva um título...",
         tag: "h1",
         imageUrl: "",
         placeholder: true,
@@ -438,7 +438,7 @@ class EditableBlock extends React.Component {
                 onClick={this.handleDragHandleClick}
                 {...provided.dragHandleProps}
               >
-                <img src={DragHandleIcon} alt="Icon" />
+                <img src="/icons/draggable.svg" alt="" />
               </span>
             </div>
           )}

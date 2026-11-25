@@ -1,78 +1,92 @@
-@import "../../shared/variables.scss";
+@use "../../shared/variables.scss" as *;
 
 .headerBar {
-  width: calc(100% - 2rem);
-  max-width: $max-width;
-  padding: 1rem;
-  margin: 1rem;
-  background: $secondary;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: 0.5rem;
-}
-
-.logo {
-  font-family: $accent;
-  font-size: 1.5rem;
-  color: $primary;
-  font-weight: 700;
-}
-
-.content {
-  width: 100%;
-  max-width: $max-width;
-  padding: 1rem 0 1rem 1rem;
-  margin: 0;
-}
-
-.footerBar {
-  width: calc(100% - 2rem);
-  max-width: $max-width;
-  margin: 1rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.hr {
-  display: block;
-  width: 100%;
-  height: 1px;
-  border: 0;
-  border-top: 1px solid $tertiary;
-}
-
-.github {
-  width: auto;
-  height: auto;
-  margin-left: 1rem;
-  img {
-    width: 1.5rem;
-    height: 1.5rem;
-    opacity: 0.75;
-  }
-  img:hover {
-    opacity: 1;
-  }
-}
-
-.nav {
   position: relative;
+  z-index: 20;
+  width: min(calc(100% - 64px), 1320px);
+  height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(75, 68, 58, 0.1);
 }
 
-.user {
-  width: auto;
-  height: auto;
-  img {
-    width: 1.6rem;
-    height: 1.6rem;
-    margin: 0.125rem 0.125rem 0 0;
-  }
-  img:hover,
-  img:focus {
-    cursor: pointer;
-  }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.18rem; font-weight: 680; letter-spacing: -0.055em; }
+.logoMark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: $primary;
+  color: #fff;
+  font-family: $display;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.logoLocal { margin-left: 1px; color: $muted; font-weight: 470; }
+
+.nav { display: flex; align-items: center; gap: clamp(18px, 2.8vw, 38px); }
+.navLink { color: #5f5d56; font-size: 0.9rem; font-weight: 540; transition: color 150ms ease; }
+.navLink:hover { color: $accent; }
+.navCta {
+  min-height: 41px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 9px;
+  background: $primary;
+  color: #fff;
+  font-size: 0.87rem;
+  font-weight: 620;
+  transition: transform 150ms ease, background 150ms ease;
+}
+.navCta:hover { background: #48473f; transform: translateY(-1px); }
+.navCta span { color: #d4c4ab; }
+.userMenu { position: relative; }
+.profileButton {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid $tertiary;
+  border-radius: 50%;
+  background: #efebe4;
+  color: #6a5145;
+  font-family: $display;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.content { width: min(100%, 1320px); flex: 1; padding: 0 32px; }
+.footerBar {
+  width: min(calc(100% - 64px), 1320px);
+  min-height: 68px;
+  margin: 58px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(75, 68, 58, 0.12);
+  color: #858178;
+  font-size: 0.77rem;
+}
+.footerStorage { color: #99958d; }
+
+@media (max-width: 640px) {
+  .headerBar { width: calc(100% - 36px); height: 68px; }
+  .logo { gap: 8px; font-size: 1.05rem; }
+  .logoMark { width: 29px; height: 29px; }
+  .nav { gap: 14px; }
+  .navLink { font-size: 0.82rem; }
+  .navCta { min-height: 37px; padding: 0 11px; font-size: 0.8rem; }
+  .content { padding: 0 18px; }
+  .footerBar { width: calc(100% - 36px); margin-top: 38px; min-height: 60px; font-size: 0.69rem; }
+}
+
+@media (max-width: 420px) {
+  .nav { gap: 11px; }
+  .navLink:first-child { display: none; }
 }

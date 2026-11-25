@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 import styles from "./styles.module.scss";
-import CloseIcon from "../../images/close.svg";
 
 const Notice = ({ children, status, mini, dismissible, style }) => {
   const [isVisible, setIsVisible] = useState(true);
@@ -24,7 +23,7 @@ const Notice = ({ children, status, mini, dismissible, style }) => {
           className={styles.dismiss}
           onClick={() => setIsVisible(false)}
         >
-          <img src={CloseIcon} alt="close icon" />
+          <img src="/icons/close.svg" alt="" />
         </span>
       )}
       {children}

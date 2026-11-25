@@ -1,95 +1,21 @@
-@import "../../shared/variables.scss";
+@use "../../shared/variables.scss" as *;
 
-.cardWrapper {
-  position: relative;
-  width: calc(100% - 1rem);
-  height: 100%;
-  margin: 2rem 0;
-}
-
-.card {
-  background: #fafafa;
-  border: 1px solid #e3e3e3;
-  border-radius: 0.5rem;
-  padding: 1rem 1rem 3rem 1rem;
-  font-size: 1rem;
-  font-family: $regular;
-  color: $text;
-}
-
-.date {
-  display: block;
-  margin: 0;
-  color: $text;
-  font-family: $regular;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: +0.5px;
-}
-
-.content {
-  position: relative;
-  overflow: hidden;
-  height: 7rem;
-  h1 {
-    font-size: 1.5rem;
-    line-height: 1.75rem;
-    margin-bottom: 1.125rem;
-  }
-
-  h2 {
-    font-size: 1.25rem;
-    line-height: 1.5rem;
-    margin-top: 0;
-    margin-bottom: 0.125rem;
-  }
-
-  h3 {
-    font-size: 1rem;
-    line-height: 1.25rem;
-    margin-top: 0;
-    margin-bottom: 0.125rem;
-  }
-
-  p {
-    font-size: 1rem;
-    line-height: 1.25rem;
-    margin-top: 0;
-    margin-bottom: 0.125rem;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-}
-
-.content::before {
-  content: "";
-  position: absolute;
-  top: 5rem;
-  left: 0;
-  height: 2rem;
-  width: calc(100% - 1rem);
-  background: linear-gradient(
-    0deg,
-    rgba(250, 250, 250, 1) 0%,
-    rgba(250, 250, 250, 0) 100%
-  );
-}
-
-.moreButton {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  z-index: 11;
-  width: 5rem;
-  height: 3rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.moreButton:hover {
-  cursor: pointer;
-}
+.cardWrapper { position: relative; min-width: 0; }
+.cardLink { display: block; height: 100%; }
+.card { position: relative; min-height: 246px; height: 100%; overflow: hidden; padding: 19px 19px 42px; border: 1px solid #e8e5df; border-radius: 11px; background: #fffefa; color: $text; transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+.cardLink:hover .card { transform: translateY(-2px); border-color: #d7cfc1; box-shadow: 0 11px 26px rgba(56, 47, 35, 0.07); }
+.cardTop { min-height: 37px; margin-bottom: 23px; display: flex; align-items: center; gap: 10px; }
+.pageIcon { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 9px; background: #f2ece2; color: #a56448; font-size: 1.1rem; }
+.date { color: #938e84; font-size: 0.68rem; }
+.content { height: 103px; overflow: hidden; mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); color: #69665f; font-size: 0.84rem; line-height: 1.55; }
+.content h1, .content h2, .content h3 { margin: 0 0 8px; color: #393832; font-family: $display; font-size: 1.35rem; font-weight: 520; line-height: 1.2; letter-spacing: -0.025em; }
+.content h2 { font-size: 1.15rem; }
+.content h3 { font-size: 1rem; }
+.content p { margin: 0 0 7px; line-height: 1.5; }
+.content blockquote { margin: 0 0 7px; padding-left: 11px; border-left: 2px solid #dfc5b1; }
+.placeholder { color: #aaa49a; font-style: italic; }
+.openHint { position: absolute; bottom: 16px; left: 19px; color: #817b70; font-size: 0.7rem; }
+.openHint span { margin-left: 5px; color: $accent; }
+.moreButton { position: absolute; top: 17px; right: 16px; z-index: 3; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; }
+.moreButton:hover, .moreButton[aria-expanded="true"] { border-color: #e9e5dd; background: #f7f5f0; }
+.moreButton img { width: 16px; height: 16px; opacity: 0.65; }
