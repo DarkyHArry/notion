@@ -17,6 +17,7 @@ Objetivo: atender à proposta de Qualidade de Software, Testes e Integração Co
 - [x] Backend alterado para persistência JSON local.
 - [x] Testes unitários e de integração executados após a mudança de armazenamento.
 - [x] Reexecutar a suíte completa após as alterações finais.
-- [ ] Publicar os arquivos testados no repositório privado.
+- [x] Publicar os arquivos testados no repositório privado.
+- [x] Confirmar que o GitHub Actions passou no commit publicado.
 
-O commit remoto fica condicionado a todos os testes passarem. O arquivo de dados local e as credenciais ficam fora do Git.
+O commit principal publicado é `dc7a87cc5d8a70e2dd13502feb94c36ad7f67e74`; o workflow `Quality checks` passou. O arquivo de dados local e as credenciais ficam fora do Git.
