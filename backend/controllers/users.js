@@ -268,7 +268,8 @@ const resetPassword = async (req, res, next) => {
 
     const user = await User.findOne({
       resetToken: resetToken,
-      resetTokenExpiry: { $gt: Date.now() - 1000 * 60 * 60 },
+      // Verifica se o token ainda está dentro do prazo de validade.
+resetTokenExpiry: { $gt: Date.now() },
     });
     if (!user) {
       const err = new Error("The token is either invalid or expired.");
