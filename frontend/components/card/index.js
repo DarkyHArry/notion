@@ -4,6 +4,7 @@ import Link from "next/link";
 import DOMPurify from "isomorphic-dompurify";
 
 import ContextMenu from "../contextMenu";
+import PageGlyph from "../pageGlyph";
 import styles from "./styles.module.scss";
 
 const Card = ({ pageId, date, content = [], deleteCard }) => {
@@ -21,7 +22,9 @@ const Card = ({ pageId, date, content = [], deleteCard }) => {
       <Link className={styles.cardLink} href={`/p/${pageId}`} aria-label="Abrir página">
         <div className={styles.card}>
           <div className={styles.cardTop}>
-            <span className={styles.pageIcon} aria-hidden="true">✳</span>
+            <span className={styles.pageIcon}>
+              <PageGlyph className={styles.pageIconGlyph} />
+            </span>
             <span className={styles.date}>Atualizada {formattedDate}</span>
           </div>
           <div className={styles.content}>

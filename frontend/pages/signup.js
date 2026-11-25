@@ -94,7 +94,6 @@ const SignupPage = () => {
       <aside className={styles.aside}>
         <span className={styles.asideMark} aria-hidden="true">n</span>
         <blockquote className={styles.asideQuote}>Toda grande organização começa com uma página.</blockquote>
-        <span className={styles.asideNote}>Notion Local · armazenamento JSON.</span>
       </aside>
       <div className={styles.formPanel}>
         <div className={styles.eyebrow}>SEU ESPAÇO COMEÇA AQUI</div>

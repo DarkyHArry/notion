@@ -1,28 +1,35 @@
 @use "../shared/variables.scss" as *;
 
-.editorShell { width: min(100%, 1080px); margin: 12px auto 42px; }
+.editorShell { width: min(100%, 1080px); margin: 12px auto 42px; animation: editor-enter 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .editorToolbar { min-height: 55px; padding: 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: $muted; font-size: 0.79rem; }
 .breadcrumbs { display: flex; align-items: center; gap: 10px; }
 .breadcrumbs a { color: $text; font-weight: 620; }
 .breadcrumbs a:hover, .editorFooter a:hover { color: $accent; }
 .breadcrumbs > span:nth-child(2) { color: #c1bcb2; }
-.saveState { display: flex; align-items: center; gap: 8px; color: #77756d; font-size: 0.73rem; }
-.saveState > span { width: 7px; height: 7px; border-radius: 50%; background: #6f9b76; box-shadow: 0 0 0 3px rgba(111, 155, 118, 0.12); }
-.editorPaper { min-height: 570px; max-width: 880px; margin: 24px auto 0; padding: 62px clamp(24px, 9vw, 106px) 80px; border: 1px solid rgba(78, 72, 61, 0.1); border-radius: 13px; background: #fffefa; box-shadow: 0 12px 44px rgba(56, 47, 35, 0.055); }
+.editorPaper { min-height: 570px; max-width: 880px; margin: 24px auto 0; padding: 62px clamp(24px, 9vw, 106px) 80px; border: 1px solid rgba(78, 72, 61, 0.1); border-radius: 13px; background: #fffefa; box-shadow: 0 12px 44px rgba(56, 47, 35, 0.055); animation: paper-enter 620ms 90ms cubic-bezier(0.2, 0.7, 0.2, 1) both; transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease; }
+.editorPaper:focus-within { border-color: rgba(160, 112, 82, 0.2); box-shadow: 0 18px 52px rgba(56, 47, 35, 0.09); transform: translateY(-2px); }
 .pageIcon { width: 52px; height: 52px; margin-bottom: 34px; display: grid; place-items: center; border-radius: 14px; background: #f2ece2; color: #a56448; font-size: 1.9rem; }
+.pageIconGlyph { width: 25px; height: 25px; }
 .editorHint { margin: 0 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #aaa49a; font-size: 0.66rem; letter-spacing: 0.06em; }
 .editorHint > span:last-child { letter-spacing: 0; text-transform: none; }
 .editorHint kbd { padding: 2px 6px; border: 1px solid #e7e2d9; border-radius: 4px; background: #faf8f4; font-family: inherit; }
-.editorFooter { max-width: 880px; margin: 17px auto 0; padding: 0 4px; display: flex; justify-content: space-between; gap: 18px; color: #918c82; font-size: 0.72rem; }
+.editorFooter { max-width: 880px; margin: 17px auto 0; padding: 0 4px; display: flex; justify-content: flex-end; gap: 18px; color: #918c82; font-size: 0.72rem; }
 .editorFooter a { flex: 0 0 auto; color: #716b60; }
+
+@keyframes editor-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes paper-enter { from { opacity: 0; transform: translateY(12px) scale(0.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .editorShell, .editorPaper { animation: none; transition: none; }
+  .editorPaper:focus-within { transform: none; }
+}
 
 @media (max-width: 640px) {
   .editorShell { margin-top: 4px; }
   .editorToolbar { min-height: 49px; font-size: 0.72rem; }
-  .saveState { max-width: 110px; font-size: 0.65rem; }
   .editorPaper { min-height: 500px; margin-top: 14px; padding: 38px 22px 54px; border-radius: 11px; }
   .pageIcon { width: 45px; height: 45px; margin-bottom: 28px; }
   .editorHint { align-items: flex-start; font-size: 0.59rem; }
   .editorHint > span:last-child { text-align: right; }
-  .editorFooter { flex-direction: column; gap: 7px; }
+  .editorFooter { flex-direction: column; align-items: flex-end; gap: 7px; }
 }

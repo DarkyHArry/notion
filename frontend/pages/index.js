@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useRouter } from "next/router";
 
 import { createPage } from "../utils/createPage";
+import PageGlyph from "../components/pageGlyph";
 import styles from "../styles/home.module.scss";
 
 const HomePage = () => {
@@ -74,7 +75,9 @@ const HomePage = () => {
               <span className={styles.previewMore}>···</span>
             </div>
             <div className={styles.previewPage}>
-              <div className={styles.pageEmoji} aria-hidden="true">✳</div>
+              <div className={styles.pageEmoji}>
+                <PageGlyph className={styles.pageEmojiGlyph} />
+              </div>
               <div className={styles.previewTitle}>Uma ideia de cada vez</div>
               <div className={styles.previewDescription}>
                 Um lugar para começar, sem precisar ter tudo resolvido.
@@ -93,7 +96,7 @@ const HomePage = () => {
                 <span>Continue de onde parou</span>
               </div>
               <div className={styles.previewCallout}>
-                <span aria-hidden="true">✦</span>
+                <span className={styles.calloutDot} aria-hidden="true" />
                 <span>Pressione <kbd>Enter</kbd> para continuar escrevendo</span>
               </div>
             </div>
@@ -102,7 +105,7 @@ const HomePage = () => {
             <span className={styles.floatingIcon} aria-hidden="true">✎</span>
             <span><strong>Seu próximo capítulo</strong><small>começa com uma linha.</small></span>
           </div>
-          <div className={styles.orbit} aria-hidden="true">✳</div>
+          <div className={styles.orbit} aria-hidden="true" />
         </div>
       </section>
 

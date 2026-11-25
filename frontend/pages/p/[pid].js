@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import EditablePage from "../../components/editablePage/index";
+import PageGlyph from "../../components/pageGlyph";
 import styles from "../../styles/editor.module.scss";
 
 const Page = ({ pid, blocks, err }) => {
@@ -14,13 +15,11 @@ const Page = ({ pid, blocks, err }) => {
           <span aria-hidden="true">/</span>
           <span>Nova página</span>
         </div>
-        <div className={styles.saveState}>
-          <span aria-hidden="true" />
-          Salvo no espaço local
-        </div>
       </div>
       <div className={styles.editorPaper}>
-        <div className={styles.pageIcon} aria-hidden="true">✳</div>
+        <div className={styles.pageIcon}>
+          <PageGlyph className={styles.pageIconGlyph} />
+        </div>
         <div className={styles.editorHint}>
           <span>UMA PÁGINA EM BRANCO</span>
           <span>Digite <kbd>/</kbd> para ver os blocos</span>
@@ -28,7 +27,6 @@ const Page = ({ pid, blocks, err }) => {
         <EditablePage id={pid} fetchedBlocks={blocks} err={false} />
       </div>
       <div className={styles.editorFooter}>
-        <span>Suas alterações são guardadas no arquivo JSON local.</span>
         <Link href="/pages">Voltar às páginas <span aria-hidden="true">↗</span></Link>
       </div>
     </div>

@@ -72,7 +72,6 @@ const Layout = ({ children }) => {
       <main className={styles.content}>{children}</main>
       <footer className={styles.footerBar}>
         <span>Um espaço simples para suas ideias.</span>
-        <span className={styles.footerStorage}>Armazenamento local · JSON</span>
       </footer>
     </div>
   );
