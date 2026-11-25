@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
+import Image from "next/image";
 
 import { createPage } from "../utils/createPage";
-import PageGlyph from "../components/pageGlyph";
 import styles from "../styles/home.module.scss";
 
 const HomePage = () => {
@@ -72,7 +72,13 @@ const HomePage = () => {
             </div>
             <div className={styles.previewPage}>
               <div className={styles.pageEmoji}>
-                <PageGlyph className={styles.pageEmojiGlyph} />
+                <Image
+                  src="/brand-reference.svg"
+                  alt=""
+                  width={22}
+                  height={22}
+                  className={styles.pageEmojiGlyph}
+                />
               </div>
               <div className={styles.previewTitle}>Uma ideia de cada vez</div>
               <div className={styles.previewDescription}>
