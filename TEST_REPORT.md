@@ -41,3 +41,29 @@ Respostas 401/404 nos cenários acima são resultados esperados. A falha de rede
 Os testes usam banco isolado e não validam credenciais SMTP reais nem serviços externos. O smoke test verifica a inicialização e o encerramento programático; Ctrl+C continua sendo o comando de encerramento na execução interativa.
 
 Para repetir: execute `test.ps1` após `setup.ps1`. O relatório atualizado e os logs completos ficam em `test-results/` (fora do Git). O relatório registra todas as etapas, inclusive falhas, e o processo retorna código 1 quando alguma etapa falha.
+
+---
+
+# Atualização visual — 28/11/2026
+
+## 1. O que passou
+
+- Build de produção do frontend.
+- Duas jornadas existentes no Chromium: conta/criação/foto/logout e cookie inválido.
+- Inspeção visual em desktop e celular (390 px), sem rolagem horizontal.
+- Fontes Lora e Inter carregadas localmente; títulos e textos com as famílias esperadas.
+- Círculo orbit e sua animação removidos.
+
+## 2. O que falhou
+
+Nenhuma falha na validação final.
+
+## 3. Token, API e outros erros
+
+Nenhum erro inesperado de token ou API. Avisos informativos de cor do runner e scroll suave do Next.js não impediram os testes. Backend e autenticação não foram alterados nesta atualização.
+
+## Referência tipográfica
+
+O CSS do site oficial da Anthropic usa famílias próprias Anthropic Serif e Anthropic Sans. Foram aplicadas alternativas abertas: Lora nos títulos, com itálico real, e Inter nos textos e controles. A composição editorial foi usada como referência; imagens, símbolos e arquivos de fontes da Claude/Anthropic não foram incorporados.
+
+Fontes da pesquisa: https://www.anthropic.com/, https://github.com/google/fonts/tree/main/ofl/lora e https://github.com/google/fonts/tree/main/ofl/inter.

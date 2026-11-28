@@ -24,10 +24,10 @@
 .hero h1 {
   margin: 0 0 19px;
   font-family: $display;
-  font-size: clamp(3.55rem, 6.4vw, 5.45rem);
-  font-weight: 470;
-  letter-spacing: -0.065em;
-  line-height: 0.97;
+  font-size: clamp(3.25rem, 6vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
 }
 .hero h1 em { color: $accent; font-weight: 450; }
 .heroCopy > p {
@@ -117,16 +117,13 @@
 .floatingNote strong, .floatingNote small { display: block; }
 .floatingNote strong { color: #48453f; font-size: 0.7rem; font-weight: 650; }
 .floatingNote small { margin-top: 3px; color: #928d84; font-size: 0.65rem; }
-.orbit { position: absolute; top: 38px; right: 8%; width: 38px; height: 38px; border: 1px solid rgba(192, 141, 108, 0.48); border-radius: 50%; animation: orbit-pulse 4s ease-in-out infinite; }
-.orbit::after { position: absolute; top: 1px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #c08d6c; content: ""; }
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes preview-float { 0%, 100% { transform: rotate(1.4deg) translate(-3px, -6px); } 50% { transform: rotate(0.5deg) translate(0, -12px); } }
 @keyframes note-float { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(-1deg) translateY(-5px); } }
-@keyframes orbit-pulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.12); opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroCopy, .previewStage, .previewCard, .floatingNote, .orbit { animation: none; }
+  .heroCopy, .previewStage, .previewCard, .floatingNote { animation: none; }
 }
 
 .startSection { margin: 35px 0 7px; padding: 29px 4.4% 0; border-top: 1px solid rgba(75, 68, 58, 0.12); }
@@ -180,7 +177,6 @@
   .previewCallout { margin-top: 16px; }
   .floatingNote { right: -3px; bottom: 8px; min-width: 185px; padding: 8px 10px; }
   .floatingIcon { width: 28px; height: 28px; }
-  .orbit { top: 0; right: 5%; }
   .startSection { margin-top: 26px; padding-top: 24px; }
   .sectionHeading { align-items: start; }
   .sectionHeading h2 { font-size: 1.5rem; }

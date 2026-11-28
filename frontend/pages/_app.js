@@ -3,8 +3,9 @@ import { hasAuthToken } from "../utils/auth";
 import UserProvider from "../context/UserContext";
 import Layout from "../components/layout";
 
-import "@fontsource-variable/figtree/index.css";
-import "@fontsource-variable/source-serif-4/index.css";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/lora/index.css";
+import "@fontsource-variable/lora/wght-italic.css";
 import "../shared/global.scss";
 
 const MyApp = ({ Component, pageProps, isAuthenticated }) => (

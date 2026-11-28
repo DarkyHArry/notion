@@ -98,7 +98,6 @@ const HomePage = () => {
             <span className={styles.floatingIcon} aria-hidden="true">✎</span>
             <span><strong>Seu próximo capítulo</strong><small>começa com uma linha.</small></span>
           </div>
-          <div className={styles.orbit} aria-hidden="true" />
         </div>
       </section>
 
