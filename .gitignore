@@ -11,3 +11,5 @@ logs/
 test-results/
 frontend/test-results/
 frontend/playwright-report/
+# Relatórios de cobertura dos testes
+coverage/
