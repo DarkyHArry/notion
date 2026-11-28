@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import { useState, useContext } from "react";
 import { useRouter } from "next/router";
 import { isAuthenticatedOnServer } from "../utils/auth";
@@ -55,7 +56,7 @@ const LoginPage = () => {
     setNotice(RESET_NOTICE);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/login`,
+        `${API_URL}/users/login`,
         {
           method: "POST",
           credentials: "include",
@@ -75,7 +76,7 @@ const LoginPage = () => {
       }
     } catch (err) {
       console.log(err);
-      setNotice({ type: "ERROR", message: "Não foi possível entrar. Confira se a API local está em execução." });
+      setNotice({ type: "ERROR", message: "Não foi possível entrar. Confira se o backend está em execução e tente novamente." });
       dispatch({ type: "LOGOUT" });
     }
   };

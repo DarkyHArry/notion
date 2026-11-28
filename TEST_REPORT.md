@@ -67,3 +67,22 @@ Nenhum erro inesperado de token ou API. Avisos informativos de cor do runner e s
 O CSS do site oficial da Anthropic usa famílias próprias Anthropic Serif e Anthropic Sans. Foram aplicadas alternativas abertas: Lora nos títulos, com itálico real, e Inter nos textos e controles. A composição editorial foi usada como referência; imagens, símbolos e arquivos de fontes da Claude/Anthropic não foram incorporados.
 
 Fontes da pesquisa: https://www.anthropic.com/, https://github.com/google/fonts/tree/main/ofl/lora e https://github.com/google/fonts/tree/main/ofl/inter.
+
+## Correção de cadastro no Codespaces — 2026-11-28
+
+### 1. O que passou
+- Testes de utilitários do frontend: 2/2.
+- Testes de navegador: 2/2, incluindo cadastro, login, sessão no servidor, criação de páginas, perfil e logout.
+- Verificação adicional: as requisições de cadastro e demais operações usam `/api` na mesma origem do frontend.
+- Build de produção do frontend concluído.
+- Documentação de instalação no Codespaces adicionada ao README.
+
+### 2. O que falhou
+- Nenhuma falha nos testes finais. O ambiente Codespaces do usuário não foi acessado diretamente; a validação foi feita localmente com frontend e backend em portas separadas.
+
+### 3. Token, API e outros erros
+- Causa identificada: o frontend enviava requisições do navegador a `localhost:8080`. No Codespaces, esse endereço aponta para o computador do visitante, e não para o backend no ambiente remoto.
+- Correção: proxy `/api` do Next.js para o endereço interno do backend. O navegador usa a origem do frontend, preservando cookies de sessão sem expor outra porta. A renderização no servidor usa o endereço interno diretamente.
+- `API_URL` configura o backend; o antigo `NEXT_PUBLIC_API` ainda é aceito como fallback de configuração. Reiniciar o frontend após alterar variáveis.
+- Cookies inválidos continuam cobertos pelos testes de login, cadastro e logout. Nenhum novo erro de token observado.
+- Referência técnica: [Rewrites do Next.js](https://nextjs.org/docs/pages/api-reference/config/next-config-js/rewrites).

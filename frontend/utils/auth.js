@@ -1,3 +1,4 @@
+import { API_URL } from "./api";
 export const hasAuthToken = (context) => {
   const request = context?.req || context?.ctx?.req;
   const cookieHeader = request?.headers?.cookie || "";
@@ -9,7 +10,7 @@ export const hasAuthToken = (context) => {
 export const isAuthenticatedOnServer = async (context) => {
   if (!hasAuthToken(context)) return false;
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/account`, {
+    const response = await fetch(`${API_URL}/users/account`, {
       headers: { Cookie: context.req?.headers.cookie || "" },
       signal: AbortSignal.timeout(5000),
     });

@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import { useState } from "react";
 import { useRouter } from "next/router";
 import { createPage } from "../utils/createPage";
@@ -7,7 +8,7 @@ import Card from "../components/card";
 import Notice from "../components/notice";
 import styles from "../styles/pages.module.scss";
 
-const API_URL = process.env.NEXT_PUBLIC_API || "http://localhost:8080";
+
 
 const PagesPage = ({ pages = [], loadError = false }) => {
   const router = useRouter();

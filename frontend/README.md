@@ -11,7 +11,7 @@ npm ci --prefix frontend
 npm run dev --prefix frontend
 ```
 
-A interface inicia em `http://localhost:3000` e usa a API em `http://localhost:8080`. Se a API estiver em outro endereço, defina `NEXT_PUBLIC_API` em `frontend/.env.local` antes de iniciar.
+A interface inicia em `http://localhost:3000` e encaminha `/api` ao backend em `http://127.0.0.1:8080`. Se o backend estiver em outro endereço, defina `API_URL` em `frontend/.env.local` antes de iniciar. O navegador usa sempre o endereço do frontend, inclusive no Codespaces.
 
 Para gerar e servir a versão de produção:
 

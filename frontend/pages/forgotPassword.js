@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import { useState } from "react";
 import { hasAuthToken } from "../utils/auth";
 
@@ -38,7 +39,7 @@ const ForgotPasswordPage = () => {
     setNotice(RESET_NOTICE);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/resetToken`,
+        `${API_URL}/users/resetToken`,
         {
           method: "POST",
           credentials: "include",

@@ -25,6 +25,10 @@ Execute o `setup.ps1` na primeira instalação ou após mudanças nas dependênc
 - Aguarde o frontend indicar `Ready`. Use **Ctrl+C** para encerrar os servidores.
 - Os logs aparecem no terminal e ficam em `logs/`.
 
+## GitHub Codespaces
+
+Execute `npm ci --prefix backend` e `npm ci --prefix frontend`. Copie `backend/.env.example` para `backend/.env` e substitua `JWT_KEY` por uma chave própria. Em dois terminais, execute `npm start --prefix backend` e `npm run dev --prefix frontend`. Abra a porta **3000** na aba **Ports**; o frontend encaminha `/api` ao backend, sem precisar publicar a porta 8080. Para mudar o endereço interno do backend, defina `API_URL` em `frontend/.env.local` e reinicie o frontend.
+
 ## Configuração e dados
 
 A configuração fica em `backend/.env`, criado a partir de `backend/.env.example`. Os dados ficam, por padrão, em `backend/data/database.json`; faça backup desse arquivo para preservá-los.

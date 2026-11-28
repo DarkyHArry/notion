@@ -1,3 +1,4 @@
+import { API_URL } from "../../utils/api";
 import ContentEditable from "react-contenteditable";
 import React from "react";
 import { Draggable } from "@hello-pangea/dnd";
@@ -273,7 +274,7 @@ class EditableBlock extends React.Component {
       formData.append("image", imageFile);
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/pages/images?pageId=${pageId}`,
+          `${API_URL}/pages/images?pageId=${pageId}`,
           {
             method: "POST",
             credentials: "include",
@@ -424,7 +425,7 @@ class EditableBlock extends React.Component {
                   {this.state.imageUrl && (
                     <img
                       src={
-                        process.env.NEXT_PUBLIC_API + "/" + this.state.imageUrl
+                        API_URL + "/" + this.state.imageUrl
                       }
                       alt={/[^\/]+(?=\.[^\/.]*$)/.exec(this.state.imageUrl)[0]}
                     />

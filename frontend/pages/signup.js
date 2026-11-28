@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import { useState, useContext } from "react";
 import { useRouter } from "next/router";
 import { isAuthenticatedOnServer } from "../utils/auth";
@@ -61,7 +62,7 @@ const SignupPage = () => {
     setNotice(RESET_NOTICE);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/signup`,
+        `${API_URL}/users/signup`,
         {
           method: "POST",
           credentials: "include",
@@ -88,7 +89,7 @@ const SignupPage = () => {
       }
     } catch (err) {
       console.log(err);
-      setNotice({ type: "ERROR", message: "Não foi possível criar sua conta. Confira se a API local está em execução." });
+      setNotice({ type: "ERROR", message: "Não foi possível criar sua conta. Confira se o backend está em execução e tente novamente." });
       dispatch({ type: "LOGOUT" });
     }
   };

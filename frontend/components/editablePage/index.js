@@ -1,3 +1,4 @@
+import { API_URL } from "../../utils/api";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { DragDropContext, Droppable } from "@hello-pangea/dnd";
@@ -40,7 +41,7 @@ const EditablePage = ({ id, fetchedBlocks, err }) => {
     if (err || !id) return;
     const updatePageOnServer = async (blocks) => {
       try {
-        await fetch(`${process.env.NEXT_PUBLIC_API}/pages/${id}`, {
+        await fetch(`${API_URL}/pages/${id}`, {
           method: "PUT",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
@@ -90,7 +91,7 @@ const EditablePage = ({ id, fetchedBlocks, err }) => {
     // to explicitly add the /images endpoint in the API url
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API}/pages/${imageUrl}`,
+        `${API_URL}/pages/${imageUrl}`,
         {
           method: "DELETE",
           headers: {

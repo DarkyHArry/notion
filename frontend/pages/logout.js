@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { UserDispatchContext } from "../context/UserContext";
@@ -8,7 +9,7 @@ const LogoutPage = () => {
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
-    fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/logout`, {
+    fetch(`${API_URL}/users/logout`, {
       method: "POST", credentials: "include",
     }).then((response) => {
       if (!response.ok) throw new Error("Não foi possível sair. Tente novamente.");

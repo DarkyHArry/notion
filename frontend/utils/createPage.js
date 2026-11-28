@@ -1,4 +1,5 @@
-const API_URL = process.env.NEXT_PUBLIC_API || "http://localhost:8080";
+import { API_URL } from "./api";
+
 
 export const createPage = async () => {
   const response = await fetch(`${API_URL}/pages`, {

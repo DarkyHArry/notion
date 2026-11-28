@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import { useContext, useRef, useState } from "react";
 import { hasAuthToken } from "../utils/auth";
 
@@ -74,7 +75,7 @@ const AccountPage = ({ user }) => {
         password: formData.password,
         ...(profileImageChanged ? { profileImage } : {}),
       };
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/account`, {
+      const response = await fetch(`${API_URL}/users/account`, {
         method: "PUT",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -170,7 +171,7 @@ export const getServerSideProps = async (context) => {
   }
 
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/account`, {
+    const response = await fetch(`${API_URL}/users/account`, {
       method: "GET",
       credentials: "include",
       headers: { Cookie: context.req?.headers.cookie || "" },

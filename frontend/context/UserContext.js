@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import { createContext, useReducer, useEffect } from "react";
 
 export const UserStateContext = createContext();
@@ -39,7 +40,7 @@ const UserProvider = ({ children, isAuthenticated }) => {
     if (!state.isAuth) return undefined;
 
     let isCurrent = true;
-    fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/account`, {
+    fetch(`${API_URL}/users/account`, {
       credentials: "include",
     })
       .then((response) => {

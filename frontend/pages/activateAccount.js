@@ -1,3 +1,4 @@
+import { API_URL } from "../utils/api";
 import Notice from "../components/notice";
 
 const ActivateAccountPage = ({ activated, message }) => {
@@ -21,7 +22,7 @@ export const getServerSideProps = async (context) => {
     }
 
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/activate`,
+      `${API_URL}/users/activate`,
       {
         method: "POST",
         credentials: "include",

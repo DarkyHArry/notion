@@ -17,7 +17,7 @@ module.exports = defineConfig({
     {
       command: 'node node_modules/next/dist/bin/next dev -p 3100',
       url: 'http://localhost:3100', reuseExistingServer: false, timeout: 120000,
-      env: { NEXT_PUBLIC_API: 'http://localhost:8181' },
+      env: { API_URL: 'http://127.0.0.1:8181' },
     },
   ],
 });

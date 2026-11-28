@@ -2,7 +2,11 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const load = (file) => import(`data:text/javascript;base64,${fs.readFileSync(path.join(__dirname, '../utils', file)).toString('base64')}`);
+const load = (file) => {
+  const api = `data:text/javascript;base64,${fs.readFileSync(path.join(__dirname, '../utils/api.js')).toString('base64')}`;
+  const source = fs.readFileSync(path.join(__dirname, '../utils', file), 'utf8').replace('"./api"', JSON.stringify(api));
+  return import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+};
 
 test('cookie ausente ou vazio nao autentica; cookie correto e encaminhado a API', async () => {
   const { hasAuthToken, isAuthenticatedOnServer } = await load('auth.js');

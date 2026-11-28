@@ -4,6 +4,13 @@ test('login sem cadastro, cadastro, criar em um clique, foto, logout e novo logi
   const email = `journey-${Date.now()}@example.test`;
   const password = 'Teste@123456';
   const errors = [];
+  const apiRequests = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (/\/(users|pages)(\/|$)/.test(url.pathname) && request.resourceType() === 'fetch') {
+      apiRequests.push(url);
+    }
+  });
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' && /Invariant failed|hydration|Unhandled/i.test(message.text())) errors.push(message.text());
@@ -21,6 +28,8 @@ test('login sem cadastro, cadastro, criar em um clique, foto, logout e novo logi
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Criar conta', exact: true }).click();
   await expect(page).toHaveURL(/\/pages$/);
+  expect(apiRequests.some(url => url.pathname === '/api/users/signup')).toBe(true);
+  expect(apiRequests.every(url => url.origin === new URL(page.url()).origin && url.pathname.startsWith('/api/'))).toBe(true);
   // API indisponivel: mostrar erro e permitir uma nova tentativa sem sair da lista.
   await page.route('**/pages', route => route.request().method() === 'POST' ? route.abort() : route.continue());
   await page.getByRole('button', { name: 'Criar página' }).click();
@@ -54,6 +63,7 @@ test('login sem cadastro, cadastro, criar em um clique, foto, logout e novo logi
   await expect(page).toHaveURL(/\/pages$/);
   await page.getByRole('button', { name: 'Criar página' }).click();
   await expect(page).toHaveURL(/\/p\//);
+  expect(apiRequests.every(url => url.origin === new URL(page.url()).origin && url.pathname.startsWith('/api/'))).toBe(true);
   expect(errors).toEqual([]);
 });
 

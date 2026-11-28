@@ -1,3 +1,4 @@
+import { API_URL } from "../../utils/api";
 import Link from "next/link";
 
 import EditablePage from "../../components/editablePage/index";
@@ -38,7 +39,7 @@ export const getServerSideProps = async (context) => {
   const req = context.req;
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API}/pages/${pageId}`,
+      `${API_URL}/pages/${pageId}`,
       {
         method: "GET",
         credentials: "include",
