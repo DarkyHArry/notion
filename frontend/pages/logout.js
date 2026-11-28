@@ -1,37 +1,24 @@
-import { useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { hasAuthToken } from "../utils/auth";
+import { UserDispatchContext } from "../context/UserContext";
 
 const LogoutPage = () => {
   const router = useRouter();
+  const dispatch = useContext(UserDispatchContext);
+  const [error, setError] = useState("");
   useEffect(() => {
-    const logoutOnServer = async () => {
-      try {
-        await fetch(`${process.env.NEXT_PUBLIC_API}/users/logout`, {
-          method: "POST",
-          credentials: "include",
-          headers: { "Content-Type": "application/json" },
-        });
-        router.push("/login");
-      } catch (err) {
-        console.log(err);
+    let active = true;
+    fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/logout`, {
+      method: "POST", credentials: "include",
+    }).then((response) => {
+      if (!response.ok) throw new Error("Não foi possível sair. Tente novamente.");
+      if (active) {
+        dispatch({ type: "LOGOUT" });
+        router.replace("/login");
       }
-    };
-    logoutOnServer();
-  }, []);
-  return null;
+    }).catch(() => { if (active) setError("Não foi possível sair. Verifique a API e recarregue para tentar novamente."); });
+    return () => { active = false; };
+  }, [dispatch, router]);
+  return <p role="status">{error || "Saindo da conta…"}</p>;
 };
-
-export const getServerSideProps = async (context) => {
-  const token = hasAuthToken(context);
-  const res = context.res;
-
-  if (!token) {
-    res.writeHead(302, { Location: `/login` });
-    res.end();
-  }
-
-  return { props: {} };
-};
-
 export default LogoutPage;

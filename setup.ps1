@@ -75,24 +75,11 @@ if ($LASTEXITCODE -ne 0) {
     throw "Falha na instalacao do frontend."
 }
 
-# Verifica a compilacao do frontend
-Write-Host "Verificando build..." -ForegroundColor Cyan
+# Instala o navegador usado pelas regressoes
+& (Join-Path $PSScriptRoot "frontend/node_modules/.bin/playwright.cmd") install chromium
+if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar Chromium de testes." }
 
-npm.cmd run build --prefix frontend
-
-if ($LASTEXITCODE -ne 0) {
-    throw "Falha no build do frontend."
-}
-
-# Executa os testes automatizados
-Write-Host "Executando testes..." -ForegroundColor Cyan
-
-npm.cmd run test:ci --prefix backend
-
-if ($LASTEXITCODE -ne 0) {
-    throw "Algum teste falhou."
-}
-
-Write-Host ""
-Write-Host "Ambiente preparado com sucesso!" -ForegroundColor Green
-Write-Host "Execute o arquivo start.ps1 para iniciar o sistema."
+# Build e testes com relatorio organizado
+& (Join-Path $PSScriptRoot "test.ps1")
+if ($LASTEXITCODE -ne 0) { throw "Verificacoes falharam. Consulte test-results/README.md." }
+Write-Host "Ambiente preparado. Execute .\start.ps1" -ForegroundColor Green

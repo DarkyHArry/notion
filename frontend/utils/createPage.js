@@ -7,7 +7,7 @@ export const createPage = async () => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ blocks: [{ tag: "p", html: "", imageUrl: "" }] }),
   });
-  const data = await response.json();
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok || data.errCode || !data.pageId) {
     throw new Error(data.message || "Não foi possível criar a página.");

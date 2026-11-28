@@ -39,6 +39,7 @@ const Layout = ({ children }) => {
           {isAuth ? (
             <>
               <a className={styles.navLink} href="/pages">Minhas páginas</a>
+              <a className={styles.navLink} href="/logout">Sair</a>
               <div className={styles.userMenu}>
                 <button
                   className={styles.profileButton}
@@ -48,7 +49,7 @@ const Layout = ({ children }) => {
                   onClick={() => setIsContextMenuOpen((open) => !open)}
                 >
                   {state?.profile?.profileImage ? (
-                    <img src={state.profile.profileImage} alt="" />
+                    <img src={state.profile.profileImage} alt="Foto de perfil" />
                   ) : (
                     <span>{(state?.profile?.name || "U").trim().charAt(0).toUpperCase()}</span>
                   )}

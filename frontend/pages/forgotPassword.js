@@ -38,7 +38,7 @@ const ForgotPasswordPage = () => {
     setNotice(RESET_NOTICE);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API}/users/resetToken`,
+        `${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/resetToken`,
         {
           method: "POST",
           credentials: "include",

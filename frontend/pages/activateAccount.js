@@ -21,7 +21,7 @@ export const getServerSideProps = async (context) => {
     }
 
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API}/users/activate`,
+      `${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/activate`,
       {
         method: "POST",
         credentials: "include",

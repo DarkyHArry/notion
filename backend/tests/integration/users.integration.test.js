@@ -30,6 +30,25 @@ beforeEach(() => {
 
 describe("Testes de integração de usuários", () => {
 
+  it("permite logout sem sessao e limpa cookie invalido", async () => {
+    const response = await request(app).post('/users/logout').set('Cookie', 'token=invalid');
+    expect(response.status).toBe(200);
+    expect(response.headers['set-cookie'].join(';')).toMatch(/token=;/);
+    expect(response.body.userId).toBeNull();
+    expect((await request(app).post('/users/logout')).status).toBe(200);
+  });
+
+  it("nao cria pagina publica por acidente com token invalido ou expirado", async () => {
+    const jwt = require('jsonwebtoken');
+    const expired = jwt.sign({ userId: 'old-user' }, process.env.JWT_KEY, { expiresIn: -1 });
+    for (const token of ['invalid', expired]) {
+      const response = await request(app).post('/pages').set('Cookie', `token=${token}`)
+        .send({ blocks: [{ tag: 'p', html: '', imageUrl: '' }] });
+      expect(response.status).toBe(401);
+      expect(response.body.errCode).toBe(401);
+    }
+  });
+
   // TESTE 01 - Cadastro com e-mail duplicado.
   it("Deve impedir o cadastro com e-mail duplicado", async () => {
 

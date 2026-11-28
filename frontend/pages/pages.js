@@ -1,5 +1,6 @@
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/router";
+import { createPage } from "../utils/createPage";
 import { hasAuthToken } from "../utils/auth";
 
 import Card from "../components/card";
@@ -9,8 +10,22 @@ import styles from "../styles/pages.module.scss";
 const API_URL = process.env.NEXT_PUBLIC_API || "http://localhost:8080";
 
 const PagesPage = ({ pages = [], loadError = false }) => {
+  const router = useRouter();
+  const [isCreating, setIsCreating] = useState(false);
   const [cards, setCards] = useState(pages.map((data) => data.page).filter(Boolean));
   const [message, setMessage] = useState("");
+
+  const startPage = async () => {
+    if (isCreating) return;
+    setIsCreating(true);
+    setMessage("");
+    try {
+      await router.push(await createPage());
+    } catch (error) {
+      setMessage(error.message || "Não foi possível acessar a API.");
+      setIsCreating(false);
+    }
+  };
 
   const deleteCard = async (pageId) => {
     try {
@@ -36,7 +51,7 @@ const PagesPage = ({ pages = [], loadError = false }) => {
           <h1 className={styles.title}>Minhas páginas</h1>
           <p className={styles.description}>Notas, projetos e ideias guardadas em um só lugar.</p>
         </div>
-        <Link href="/" className={styles.newPage}>Criar página <span aria-hidden="true">＋</span></Link>
+        <button type="button" className={styles.newPage} disabled={isCreating} onClick={startPage}>{isCreating ? "Criando…" : "Criar página"} <span aria-hidden="true">＋</span></button>
       </div>
 
       {message && <p className={styles.message} role="status">{message}</p>}

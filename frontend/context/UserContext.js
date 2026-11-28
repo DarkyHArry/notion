@@ -27,6 +27,7 @@ const UserProvider = ({ children, isAuthenticated }) => {
   });
 
   useEffect(() => {
+    if (isAuthenticated === undefined) return;
     if (isAuthenticated) {
       dispatch({ type: "LOGIN" });
     } else {
@@ -38,10 +39,11 @@ const UserProvider = ({ children, isAuthenticated }) => {
     if (!state.isAuth) return undefined;
 
     let isCurrent = true;
-    fetch(`${process.env.NEXT_PUBLIC_API}/users/account`, {
+    fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/account`, {
       credentials: "include",
     })
       .then((response) => {
+        if ([401, 404].includes(response.status) && isCurrent) dispatch({ type: "LOGOUT" });
         if (!response.ok) throw new Error("Profile request failed");
         return response.json();
       })

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
-import Image from "next/image";
+
 
 import { createPage } from "../utils/createPage";
 import styles from "../styles/home.module.scss";
@@ -71,15 +71,6 @@ const HomePage = () => {
               <span className={styles.previewMore}>···</span>
             </div>
             <div className={styles.previewPage}>
-              <div className={styles.pageEmoji}>
-                <Image
-                  src="/brand-reference.svg"
-                  alt=""
-                  width={22}
-                  height={22}
-                  className={styles.pageEmojiGlyph}
-                />
-              </div>
               <div className={styles.previewTitle}>Uma ideia de cada vez</div>
               <div className={styles.previewDescription}>
                 Um lugar para começar, sem precisar ter tudo resolvido.

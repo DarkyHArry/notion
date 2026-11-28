@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import { useRouter } from "next/router";
-import { hasAuthToken } from "../utils/auth";
+import { isAuthenticatedOnServer } from "../utils/auth";
 
 import { UserDispatchContext } from "../context/UserContext";
 import Input from "../components/input";
@@ -61,7 +61,7 @@ const SignupPage = () => {
     setNotice(RESET_NOTICE);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API}/users/signup`,
+        `${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/signup`,
         {
           method: "POST",
           credentials: "include",
@@ -74,7 +74,7 @@ const SignupPage = () => {
         }
       );
       const data = await response.json();
-      if (data.errCode) {
+      if (!response.ok || data.errCode) {
         setNotice({ type: "ERROR", message: data.message });
       } else {
         dispatch({ type: "LOGIN" });
@@ -134,8 +134,8 @@ const SignupPage = () => {
   );
 };
 
-export const getServerSideProps = (context) => {
-  const token = hasAuthToken(context);
+export const getServerSideProps = async (context) => {
+  const token = await isAuthenticatedOnServer(context);
   const res = context.res;
   if (token) {
     return { redirect: { destination: "/account", permanent: false } };

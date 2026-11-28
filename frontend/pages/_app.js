@@ -19,7 +19,9 @@ MyApp.getInitialProps = async (context) => {
   const appProps = await App.getInitialProps(context);
   return {
     ...appProps,
-    isAuthenticated: hasAuthToken(context.ctx),
+    // HttpOnly cookies are available only during server requests. Client
+    // navigation must preserve the session already held by UserProvider.
+    isAuthenticated: context.ctx.req ? hasAuthToken(context.ctx) : undefined,
   };
 };
 

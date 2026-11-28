@@ -86,10 +86,12 @@ app.use("/users", usersRoutes);
 
 // Error Handling
 app.use((err, req, res, next) => {
-  if (process.env.NODE_ENV !== "test") {
-    console.log(err);
-  }
   const status = err.statusCode || 500;
+  if (process.env.NODE_ENV !== "test") {
+    const summary = `[API] ${req.method} ${req.route?.path || req.path} | HTTP ${status} | ${err.message}`;
+    if (status >= 500) console.error(summary, err);
+    else console.warn(summary);
+  }
   const message = err.message;
   const data = err.data;
   res.status(status).json({ message: message, errCode: status, data: data });

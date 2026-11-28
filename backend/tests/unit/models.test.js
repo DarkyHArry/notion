@@ -21,6 +21,10 @@ describe("database model validation", () => {
     ).rejects.toMatchObject({ name: "ValidationError" });
 
     const validPage = new Page({ blocks: [{ tag: "p", html: "Olá" }] });
+    expect(validPage.blocks[0]._id).toMatch(/^[a-f0-9]{24}$/);
+    // IDs existentes precisam sobreviver a leitura para o editor nao perder os blocos.
+    const reloaded = new Page(validPage.toObject());
+    expect(reloaded.blocks[0]._id).toBe(validPage.blocks[0]._id);
     await expect(validPage.validate()).resolves.toBeUndefined();
   });
 });

@@ -1,4 +1,11 @@
 const { JsonModel } = require("./jsonModel");
+const { randomBytes } = require("crypto");
+
+const withBlockIds = (blocks) => Array.isArray(blocks)
+  ? blocks.map((block) => block && typeof block === "object"
+    ? { ...block, _id: block._id || randomBytes(12).toString("hex") }
+    : block)
+  : blocks;
 
 class Page extends JsonModel {
   constructor(values = {}) {
@@ -7,6 +14,12 @@ class Page extends JsonModel {
       creator: null,
       ...values,
     });
+    this.blocks = withBlockIds(this.blocks);
+  }
+
+  async save() {
+    this.blocks = withBlockIds(this.blocks);
+    return super.save();
   }
 
   getValidationErrors() {

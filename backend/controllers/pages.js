@@ -62,6 +62,9 @@ const getPage = async (req, res, next) => {
 };
 
 const postPage = async (req, res, next) => {
+  if (req.authError) {
+    return res.status(401).json({ errCode: 401, message: "Sessão expirada. Entre novamente antes de criar uma página." });
+  }
   const userId = req.userId;
   const blocks = req.body.blocks;
   const page = new Page({
@@ -86,7 +89,7 @@ const postPage = async (req, res, next) => {
     res.status(201).json({
       message: "Created page successfully.",
       pageId: savedPage._id.toString(),
-      blocks: blocks,
+      blocks: savedPage.blocks,
       creator: userId || null,
     });
   } catch (err) {

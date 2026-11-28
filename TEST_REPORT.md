@@ -1,0 +1,43 @@
+# Relatório de validação — 28/11/2026
+
+Base comparada: `main` em `8430baf` e `karol` em `0c00eab`. A `main` é ancestral da `karol`; as alterações Windows e a correção do token de recuperação foram preservadas. O trabalho está em `fix/auth-windows-profile`, sem merge automático em `main` ou alteração na branch `karol`.
+
+## 1. O que passou
+
+| Verificação | Resultado |
+| --- | --- |
+| Backend: unidade, integração e jornada da API | 29 testes; 0 falhas |
+| Frontend: cookies, validação de sessão e criação de página | 2 testes; 0 falhas |
+| Chromium: jornada de conta e cookie inválido | 2 testes; 0 falhas |
+| Build de produção do Next.js | Passou |
+| PowerShell: sintaxe de setup.ps1, start.ps1 e test.ps1 | Passou |
+| Windows PowerShell: start.ps1 -SmokeTest | Frontend HTTP 200; API HTTP 401 sem sessão; processos encerrados |
+| Saída UTF-8 e identificação BACKEND/FRONTEND | Verificadas no log da inicialização |
+| git diff --check | Sem erros de whitespace |
+
+A jornada no navegador cobre: tentativa de login sem cadastro (404 esperado), cadastro posterior, falha de rede na criação seguida de nova tentativa, editor aberto em um clique com página privada, bloco com identificador, foto salva e persistente após recarregar, logout com remoção do cookie e novo login. Também verifica que um cookie inválido não bloqueia login, cadastro ou logout. As telas inicial e de conta foram renderizadas e inspecionadas.
+
+## 2. O que falhou
+
+Nenhuma falha permanece na validação final.
+
+Na primeira execução, o teste não localizou a foto no cabeçalho porque a imagem tinha texto alternativo vazio. O texto foi corrigido e o teste passou. O navegador também revelou o erro do editor descrito abaixo, corrigido antes da validação final.
+
+## 3. Token, API e outros erros
+
+| Erro encontrado | Causa e correção | Verificação |
+| --- | --- | --- |
+| Token de recuperação expirado ainda aceito | A main comparava a expiração com uma hora atrás. Preservada a correção da karol para comparar com Date.now(). | Testes de integração existentes passaram. |
+| Sessão desaparecia em navegação interna | O cliente tentava detectar um cookie HttpOnly que só o servidor pode ler. Agora preserva o estado durante a navegação. | Criação e navegação mantendo a conta conectada. |
+| Cookie inválido bloqueava login/cadastro | A presença do cookie era tratada como autenticação válida. Agora essas telas consultam a API antes de redirecionar. | Cenário de cookie inválido no Chromium e testes do utilitário. |
+| Criar página voltava para o início | O botão era um link para a home. Agora faz a requisição e abre o editor diretamente. | Uma única ação abre /p/ID. |
+| Invariant failed: Draggable requires a draggableId | O armazenamento JSON não gerava IDs dos blocos novos. O modelo agora gera e preserva IDs; a API devolve os IDs salvos. | Teste do modelo e editor no Chromium, sem esse erro no console. |
+| Token inválido/expirado criava página pública por acidente | A API ignorava o token inválido e tratava a criação como anônima. Agora retorna 401 antes de criar. | Integração com token inválido e JWT expirado. |
+| Logout com sessão inválida falhava | Agora limpar o cookie é permitido mesmo sem sessão válida. | Integração e navegador. |
+| Caracteres corrompidos no PowerShell | Logs UTF-8 eram lidos com codificação padrão do Windows. Leitura e saída configuradas como UTF-8. | Nova inicialização no Windows PowerShell passou. |
+
+Respostas 401/404 nos cenários acima são resultados esperados. A falha de rede simulada também é intencional. Não foi observado erro inesperado de token ou API na execução final. Mensagens informativas de cor do runner e de scroll suave do Next.js não impediram os testes ou o build.
+
+Os testes usam banco isolado e não validam credenciais SMTP reais nem serviços externos. O smoke test verifica a inicialização e o encerramento programático; Ctrl+C continua sendo o comando de encerramento na execução interativa.
+
+Para repetir: execute `test.ps1` após `setup.ps1`. O relatório atualizado e os logs completos ficam em `test-results/` (fora do Git). O relatório registra todas as etapas, inclusive falhas, e o processo retorna código 1 quando alguma etapa falha.

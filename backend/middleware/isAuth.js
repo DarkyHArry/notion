@@ -13,6 +13,7 @@ module.exports = (req, res, next) => {
     } catch (err) {
       // An invalid cookie should not block access to public pages.
       req.userId = undefined;
+      req.authError = true;
     }
   }
   next();

@@ -74,7 +74,7 @@ const AccountPage = ({ user }) => {
         password: formData.password,
         ...(profileImageChanged ? { profileImage } : {}),
       };
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API}/users/account`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/account`, {
         method: "PUT",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -170,11 +170,12 @@ export const getServerSideProps = async (context) => {
   }
 
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API}/users/account`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API || "http://localhost:8080"}/users/account`, {
       method: "GET",
       credentials: "include",
       headers: { Cookie: context.req?.headers.cookie || "" },
     });
+    if (response.status === 401) return { redirect: { destination: "/login?expired=1", permanent: false } };
     if (!response.ok) return { props: { user: null } };
     const data = await response.json();
     return {

@@ -127,16 +127,10 @@ const login = async (req, res, next) => {
 const logout = (req, res, next) => {
   const userId = req.userId;
 
-  if (!userId) {
-    const err = new Error("User is not authenticated.");
-    err.statusCode = 401;
-    throw err;
-  }
-
   res.clearCookie("token", { domain: process.env.DOMAIN });
   res.status(200).json({
     message: "User successfully logged out.",
-    userId: userId,
+    userId: userId || null,
   });
 };
 
@@ -269,7 +263,7 @@ const resetPassword = async (req, res, next) => {
     const user = await User.findOne({
       resetToken: resetToken,
       // Verifica se o token ainda está dentro do prazo de validade.
-resetTokenExpiry: { $gt: Date.now() },
+      resetTokenExpiry: { $gt: Date.now() },
     });
     if (!user) {
       const err = new Error("The token is either invalid or expired.");
