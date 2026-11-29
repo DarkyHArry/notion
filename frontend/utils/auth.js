@@ -1,4 +1,4 @@
-import { API_URL } from "./api";
+import { API_URL } from "./api.js";
 export const hasAuthToken = (context) => {
   const request = context?.req || context?.ctx?.req;
   const cookieHeader = request?.headers?.cookie || "";

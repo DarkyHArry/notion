@@ -3,13 +3,16 @@
   "version": "2.0.0",
   "private": true,
   "description": "Editor de páginas local com armazenamento JSON",
+  
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
-    "start": "next start -p 3000",
-    "test": "node --test tests/*.test.cjs",
-    "test:browser": "playwright test"
-  },
+  "dev": "next dev -p 3000",
+  "build": "next build",
+  "start": "next start -p 3000",
+  "test": "node --test tests/*.test.cjs",
+  "test:coverage": "node --experimental-test-coverage --test tests/*.test.cjs",
+  "test:browser": "playwright test"
+},
+
   "engines": {
     "node": ">=20.9.0"
   },
