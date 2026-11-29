@@ -1,5 +1,6 @@
 name: Quality checks
 
+# Executa o workflow quando houver push ou pull request.
 on:
   push:
     branches: [main, master]
@@ -9,33 +10,95 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-22.04
+
     steps:
+      # Baixa o código do repositório.
       - name: Check out source
         uses: actions/checkout@v4
 
+      # Configura o Node.js e o cache das dependências.
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
 
-      - name: Install frontend dependencies
-        run: npm ci --prefix frontend
-
-      - name: Build frontend
-        run: npm run build --prefix frontend
-
+      # Instala as dependências dos dois ambientes.
       - name: Install backend dependencies
         run: npm ci --prefix backend
 
-      - name: Run unit tests
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend
+
+      # Executa os testes unitários do backend.
+      - name: Run backend unit tests
         run: npm run test:unit --prefix backend
 
-      - name: Run integration tests
+      # Executa os testes de integração.
+      - name: Run backend integration tests
         run: npm run test:integration --prefix backend
 
-      - name: Run end-to-end tests
+      # Executa os testes E2E do backend.
+      - name: Run backend end-to-end tests
         run: npm run test:e2e --prefix backend
+
+      # Gera o relatório geral de cobertura do backend.
+      - name: Generate backend coverage
+        run: npm test --prefix backend -- --coverage
+
+      # Executa os testes unitários e gera a cobertura do frontend.
+      - name: Run frontend tests with coverage
+        working-directory: frontend
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:coverage | tee coverage-report.txt
+
+      # Verifica se o frontend pode ser compilado.
+      - name: Build frontend
+        run: npm run build --prefix frontend
+
+      # Instala o Chromium e suas dependências no Linux.
+      - name: Install Playwright Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      # Executa os testes em um navegador real.
+      - name: Run Playwright browser tests
+        run: npm run test:browser --prefix frontend
+
+      # Armazena o relatório de cobertura do backend.
+      - name: Upload backend coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/coverage/
+          if-no-files-found: warn
+          retention-days: 30
+
+      # Armazena o relatório de cobertura do frontend.
+      - name: Upload frontend coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: frontend/coverage-report.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      # Armazena os resultados dos testes de navegador.
+      - name: Upload Playwright results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: |
+            test-results/browser.json
+            test-results/*.png
+            frontend/test-results/
+          if-no-files-found: warn
+          retention-days: 30
