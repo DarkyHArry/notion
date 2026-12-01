@@ -77,6 +77,19 @@ describe("Testes de integração de usuários", () => {
     expect(quantidade).toBe(1);
   });
 
+  it("aceita e normaliza e-mail com espaços nas extremidades", async () => {
+    const usuario = {
+      name: "Email Com Espacos",
+      email: "  espacos@example.test  ",
+      password: "Senha@123"
+    };
+
+    await request(app).post("/users/signup").send(usuario).expect(201);
+
+    const usuarioSalvo = await User.findOne({ email: "espacos@example.test" });
+    expect(usuarioSalvo).toBeTruthy();
+  });
+
   it("permite cadastrar e entrar imediatamente com a mesma senha", async () => {
     const usuario = {
       name: "Conta Nova",
