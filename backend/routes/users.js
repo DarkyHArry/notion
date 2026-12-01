@@ -7,8 +7,8 @@ const usersController = require("../controllers/users");
 const router = express.Router();
 
 const emailValidator = body("email")
-  .isEmail()
   .trim()
+  .isEmail()
   .normalizeEmail()
   .withMessage("Email Address is not valid.");
 const passwordValidator = body("password")
