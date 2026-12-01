@@ -77,6 +77,55 @@ describe("Testes de integração de usuários", () => {
     expect(quantidade).toBe(1);
   });
 
+  it("aceita e normaliza e-mail com espaços nas extremidades", async () => {
+    const usuario = {
+      name: "Email Com Espacos",
+      email: "  espacos@example.test  ",
+      password: "Senha@123"
+    };
+
+    await request(app).post("/users/signup").send(usuario).expect(201);
+
+    const usuarioSalvo = await User.findOne({ email: "espacos@example.test" });
+    expect(usuarioSalvo).toBeTruthy();
+  });
+
+  it("permite cadastrar e entrar imediatamente com a mesma senha", async () => {
+    const usuario = {
+      name: "Conta Nova",
+      email: "conta.nova@example.test",
+      password: "Senha@123"
+    };
+
+    await request(app).post("/users/signup").send(usuario).expect(201);
+
+    const login = await request(app)
+      .post("/users/login")
+      .send({ email: usuario.email, password: usuario.password })
+      .expect(201);
+
+    expect(login.body.message).toBe("User successfully logged in.");
+    expect(login.headers["set-cookie"]).toBeDefined();
+  });
+
+  it("mantém o cadastro concluído quando o serviço de e-mail falha", async () => {
+    const usuario = {
+      name: "Conta Sem SMTP",
+      email: "sem.smtp@example.test",
+      password: "Senha@123"
+    };
+    transport.sendMail.mockRejectedValueOnce(new Error("SMTP indisponível"));
+
+    await request(app).post("/users/signup").send(usuario).expect(201);
+
+    const login = await request(app)
+      .post("/users/login")
+      .send({ email: usuario.email, password: usuario.password })
+      .expect(201);
+
+    expect(login.body.message).toBe("User successfully logged in.");
+  });
+
   // TESTE 02 - Login com usuário inexistente.
   it("Deve impedir o login de um usuário inexistente", async () => {
 
