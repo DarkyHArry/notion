@@ -5,7 +5,17 @@ const bodyParser = require("body-parser");
 const cookieParser = require("cookie-parser");
 const multer = require("multer");
 const dotenv = require("dotenv");
-dotenv.config();
+
+// Resolve the backend .env relative to this file, not the process working
+// directory. This keeps JWT configuration reliable when started from the
+// repository root, a process manager, or a hosting provider.
+dotenv.config({ path: path.join(__dirname, ".env") });
+
+if (typeof process.env.JWT_KEY !== "string" || !process.env.JWT_KEY.trim()) {
+  throw new Error(
+    "JWT_KEY não configurada. Defina JWT_KEY no ambiente do backend ou em backend/.env."
+  );
+}
 
 const pagesRoutes = require("./routes/pages");
 const usersRoutes = require("./routes/users");
