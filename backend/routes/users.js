@@ -8,6 +8,7 @@ const router = express.Router();
 
 const emailValidator = body("email")
   .isEmail()
+  .trim()
   .normalizeEmail()
   .withMessage("Email Address is not valid.");
 const passwordValidator = body("password")
