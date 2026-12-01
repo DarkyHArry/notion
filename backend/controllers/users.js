@@ -44,12 +44,19 @@ const signup = async (req, res, next) => {
     });
     const savedUser = await user.save();
 
-    await transport.sendMail({
-      from: process.env.MAIL_SENDER,
-      to: savedUser.email,
-      subject: "Confirm Your Email Address",
-      html: emailConfirmationTemplate(savedUser.activationToken),
-    });
+    // Email delivery is optional in local/classroom environments. A mail
+    // server outage must not turn a successfully persisted account into a
+    // failed signup response (which would make retries look like duplicates).
+    try {
+      await transport.sendMail({
+        from: process.env.MAIL_SENDER,
+        to: savedUser.email,
+        subject: "Confirm Your Email Address",
+        html: emailConfirmationTemplate(savedUser.activationToken),
+      });
+    } catch (mailError) {
+      console.error("[EMAIL] Não foi possível enviar a confirmação:", mailError.message);
+    }
 
     // Automatically log in user after registration
     const token = jwt.sign(
